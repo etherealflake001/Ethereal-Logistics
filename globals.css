@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand: #d91e2a;
+  --color-silver: #c0c4cc;
+  --color-dim: #8a8f98;
+  --color-line: #2b2d31;
+  --color-panel: #0e0e0f;
+  --font-display: var(--f-display), "Arial Narrow", sans-serif;
+  --font-body: var(--f-body), system-ui, sans-serif;
+}
+
+@layer base {
+  html { background: #000; color-scheme: dark; }
+  body { @apply bg-black font-body text-silver antialiased; }
+  h1, h2, h3 { @apply font-display text-white; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+}
+
+@layer components {
+  .field { @apply w-full border border-line bg-black px-3 py-2.5 text-white placeholder:text-dim focus:border-silver focus:outline-none; }
+  .label { @apply mb-1.5 block text-sm text-silver; }
+  .btn { @apply inline-flex items-center justify-center bg-brand px-5 py-2.5 font-semibold text-white transition hover:bg-[#b3171f] disabled:opacity-60; }
+  .btn-ghost { @apply inline-flex items-center justify-center border border-silver/50 px-5 py-2.5 font-semibold text-white transition hover:border-white disabled:opacity-60; }
+}
+
+/* The one animated moment: the route draws itself, then the destination appears. */
+.route { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 2.4s ease-out 0.3s forwards; }
+.pin { opacity: 0; animation: show 0.4s ease-out 2.6s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes show { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .route { animation: none; stroke-dashoffset: 0; }
+  .pin { animation: none; opacity: 1; }
+}
+
+/* Live map: darken the OpenStreetMap tiles to match the site. */
+.dark-tiles .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9); }
+.leaflet-control-attribution { background: rgba(0, 0, 0, 0.75) !important; color: #8a8f98 !important; }
+.leaflet-control-attribution a { color: #c0c4cc !important; }
