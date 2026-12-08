@@ -36,7 +36,7 @@ export async function GET(req: Request) {
 
   // Find the account: by Google ID first, then by email so an existing account gets linked.
   let user =
-    (await db.user.findUnique({ where: { googleId: google.sub } })) ??
+    (await db.user.findFirst({ where: { googleId: google.sub } })) ??
     (await db.user.findUnique({ where: { email: google.email } }));
 
   if (user) {

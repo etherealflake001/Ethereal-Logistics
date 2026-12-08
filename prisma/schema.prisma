@@ -32,7 +32,7 @@ model User {
   name         String
   email        String     @unique
   passwordHash String?
-  googleId     String?    @unique
+  googleId     String?
   role         Role       @default(CUSTOMER)
   createdAt    DateTime   @default(now())
   shipments    Shipment[] @relation("CustomerShipments")
