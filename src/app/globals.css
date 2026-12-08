@@ -1,82 +1,357 @@
 
 @import "tailwindcss";
 
-@theme inline {
-  --color-brand: #65733D;
-  --color-silver: #25271C;
-  --color-dim: #81775F;
-  --color-line: #D0C19D;
-  --color-panel: #F0E5CC;
+/* =========================================
+   ETHEREAL LOGISTICS — DESIGN SYSTEM
+   Forest Green / Amber / Ivory
+========================================= */
 
-  --color-olive: #65733D;
-  --color-gold: #D9A927;
-  --color-sand: #E8D9B5;
-  --color-earth: #25271C;
-  --color-muted-gold: #B4A276;
+@theme inline {
+  --color-brand: #173B38;
+  --color-silver: #263746;
+  --color-dim: #718078;
+  --color-line: #D9DED5;
+  --color-panel: #FFFFFF;
+
+  --color-olive: #173B38;
+  --color-gold: #E9AD35;
+  --color-sand: #F5F3EA;
+  --color-earth: #1D302C;
+  --color-muted-gold: #B88A35;
+
+  --color-forest: #173B38;
+  --color-amber: #E9AD35;
+  --color-ivory: #F5F3EA;
+  --color-midnight: #263746;
+  --color-sage: #A5B49B;
 
   --font-display: var(--f-display), "Arial Narrow", sans-serif;
   --font-body: var(--f-body), system-ui, sans-serif;
 }
 
+/* =========================================
+   GLOBAL BASE
+========================================= */
+
 @layer base {
   html {
-    background: #E8D9B5;
+    background: #F5F3EA;
     color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
   }
 
   body {
     @apply bg-sand font-body text-earth antialiased;
+    overflow-x: hidden;
   }
 
-  h1, h2, h3 {
+  h1, h2, h3, h4 {
     @apply font-display text-earth;
   }
 
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: #E9AD35;
+    color: #173B38;
+  }
+
   :focus-visible {
-    outline: 2px solid var(--color-gold);
-    outline-offset: 2px;
+    outline: 2px solid #E9AD35;
+    outline-offset: 3px;
   }
 }
 
+/* =========================================
+   REUSABLE COMPONENTS
+========================================= */
+
 @layer components {
+
   .field {
-    @apply w-full border border-line bg-[#F5EBD7] px-3 py-2.5 text-earth placeholder:text-dim focus:border-olive focus:outline-none;
+    @apply w-full border border-line bg-white px-3 py-2.5 text-earth
+    placeholder:text-dim transition-colors duration-200;
+  }
+
+  .field:focus {
+    @apply border-olive outline-none;
+    box-shadow: 0 0 0 3px rgba(23, 59, 56, 0.09);
   }
 
   .label {
-    @apply mb-1.5 block text-sm text-earth;
+    @apply mb-1.5 block text-sm font-medium text-earth;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center bg-olive px-5 py-2.5 font-semibold text-white transition hover:bg-[#52602F] disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2
+    rounded-md bg-olive px-5 py-2.5 font-semibold text-white
+    transition-all duration-300 hover:bg-[#24534D]
+    hover:-translate-y-0.5 active:translate-y-0
+    disabled:opacity-60 disabled:pointer-events-none;
+  }
+
+  .btn:hover {
+    box-shadow: 0 8px 20px rgba(23, 59, 56, 0.16);
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center border border-olive/50 px-5 py-2.5 font-semibold text-olive transition hover:border-olive hover:bg-olive/5 disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2
+    rounded-md border border-olive/40 px-5 py-2.5
+    font-semibold text-olive transition-all duration-300
+    hover:border-olive hover:bg-olive/5
+    hover:-translate-y-0.5 disabled:opacity-60;
+  }
+
+  .btn-amber {
+    @apply inline-flex items-center justify-center gap-2
+    rounded-md bg-gold px-5 py-2.5 font-semibold text-forest
+    transition-all duration-300 hover:bg-[#F2BC4F]
+    hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .panel {
+    @apply rounded-xl border border-line bg-white;
+  }
+
+  .card-interactive {
+    @apply rounded-xl border border-line bg-white
+    transition-all duration-300;
+  }
+
+  .card-interactive:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 35px rgba(23, 59, 56, 0.09);
+    border-color: rgba(233, 173, 53, 0.65);
+  }
+
+  .section-label {
+    @apply text-xs font-bold uppercase tracking-[0.2em] text-olive;
   }
 }
 
-/* The route draws itself, then the destination appears. */
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+/* Fade in */
+
+@keyframes ethereal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade {
+  animation: ethereal-fade 0.8s ease-out both;
+}
+
+/* Fade and slide upwards */
+
+@keyframes ethereal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: ethereal-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Staggered animation delays */
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-500 {
+  animation-delay: 500ms;
+}
+
+/* Floating delivery elements */
+
+@keyframes ethereal-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.animate-float {
+  animation: ethereal-float 4s ease-in-out infinite;
+}
+
+/* Subtle amber glow */
+
+@keyframes ethereal-glow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(233, 173, 53, 0.12);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(233, 173, 53, 0.35);
+  }
+}
+
+.animate-glow {
+  animation: ethereal-glow 3s ease-in-out infinite;
+}
+
+/* Moving delivery vehicle */
+
+@keyframes delivery-drive {
+  0% {
+    transform: translateX(-15px);
+  }
+  50% {
+    transform: translateX(15px);
+  }
+  100% {
+    transform: translateX(-15px);
+  }
+}
+
+.animate-delivery {
+  animation: delivery-drive 5s ease-in-out infinite;
+}
+
+/* Moving location indicator */
+
+@keyframes location-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(233, 173, 53, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(233, 173, 53, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(233, 173, 53, 0);
+  }
+}
+
+.animate-location {
+  animation: location-pulse 2s infinite;
+}
+
+/* Animated route */
+
 .route {
   stroke-dasharray: 1000;
   stroke-dashoffset: 1000;
   animation: draw 2.4s ease-out 0.3s forwards;
 }
 
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Destination pin */
+
 .pin {
   opacity: 0;
   animation: show 0.4s ease-out 2.6s forwards;
 }
 
-@keyframes draw {
-  to { stroke-dashoffset: 0; }
+@keyframes show {
+  to {
+    opacity: 1;
+  }
 }
 
-@keyframes show {
-  to { opacity: 1; }
+/* Gentle horizontal movement */
+
+@keyframes ethereal-slide {
+  from {
+    transform: translateX(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }
+
+.animate-slide {
+  animation: ethereal-slide 0.7s ease-out both;
+}
+
+/* =========================================
+   LIVE MAP
+========================================= */
+
+.dark-tiles .leaflet-tile-pane {
+  filter: none;
+}
+
+.leaflet-control-attribution {
+  background: rgba(245, 243, 234, 0.95) !important;
+  color: #263746 !important;
+}
+
+.leaflet-control-attribution a {
+  color: #173B38 !important;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F3EA;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #A5B49B;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #173B38;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
   .route {
     animation: none;
     stroke-dashoffset: 0;
@@ -86,18 +361,5 @@
     animation: none;
     opacity: 1;
   }
-}
-
-/* Live map styling. */
-.dark-tiles .leaflet-tile-pane {
-  filter: none;
-}
-
-.leaflet-control-attribution {
-  background: rgba(232, 217, 181, 0.9) !important;
-  color: #25271C !important;
-}
-
-.leaflet-control-attribution a {
-  color: #65733D !important;
-}
+    }
+  
