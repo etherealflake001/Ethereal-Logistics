@@ -1,0 +1,67 @@
+import { createRemoteJWKSet, jwtVerify } from "jose";
+
+export const OAUTH_COOKIE = "eth_oauth";
+
+const AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
+const TOKEN_URL = "https://oauth2.googleapis.com/token";
+const JWKS = createRemoteJWKSet(new URL("https://www.googleapis.com/oauth2/v3/certs"));
+
+export const googleConfigured = () =>
+  Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
+
+// Same rule the checkout uses: APP_URL if set, otherwise the address the request came in on.
+export const appUrl = (req: Request) =>
+  (process.env.APP_URL || new URL(req.url).origin).replace(/\/$/, "");
+
+export const redirectUri = (req: Request) => `${appUrl(req)}/api/auth/google/callback`;
+
+// Only allow paths on this site after sign-in.
+export function safeNext(next: string | null | undefined) {
+  return next && next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : "";
+}
+
+export function googleAuthUrl(req: Request, state: string) {
+  const params = new URLSearchParams({
+    client_id: process.env.GOOGLE_CLIENT_ID ?? "",
+    redirect_uri: redirectUri(req),
+    response_type: "code",
+    scope: "openid email profile",
+    state,
+    prompt: "select_account",
+  });
+  return `${AUTH_URL}?${params}`;
+}
+
+export async function googleProfile(req: Request, code: string) {
+  const clientId = process.env.GOOGLE_CLIENT_ID ?? "";
+
+  const res = await fetch(TOKEN_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      code,
+      client_id: clientId,
+      client_secret: process.env.GOOGLE_CLIENT_SECRET ?? "",
+      redirect_uri: redirectUri(req),
+      grant_type: "authorization_code",
+    }),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error("Google did not accept the sign-in code.");
+
+  const { id_token } = (await res.json()) as { id_token?: string };
+  if (!id_token) throw new Error("Google did not return an identity token.");
+
+  // Checks the signature, the issuer and that the token was issued for this app.
+  const { payload } = await jwtVerify(id_token, JWKS, {
+    issuer: ["https://accounts.google.com", "accounts.google.com"],
+    audience: clientId,
+  });
+
+  return {
+    sub: String(payload.sub),
+    email: String(payload.email ?? "").toLowerCase(),
+    verified: payload.email_verified === true || payload.email_verified === "true",
+    name: String(payload.name ?? "").trim(),
+  };
+}

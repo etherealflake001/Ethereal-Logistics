@@ -104,8 +104,17 @@ export async function login(
     where: { email },
   });
 
+  if (user && !user.passwordHash) {
+    return {
+      error:
+        "This account signs in with Google. Choose Continue with Google.",
+      values: { email },
+    };
+  }
+
   if (
     !user ||
+    !user.passwordHash ||
     !(await compare(
       String(fd.get("password") ?? ""),
       user.passwordHash

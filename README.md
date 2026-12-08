@@ -51,6 +51,27 @@ Open http://localhost:3000.
 | `APP_URL` | Public site URL, no trailing slash |
 | `STAFF_ACCESS_CODE` | Code staff enter when registering. `001` is for testing only. |
 | `GEOCODE_COUNTRY` | Country code used to look up addresses (default `ng`) |
+| `GOOGLE_CLIENT_ID` | Google OAuth client ID (optional, turns on Continue with Google) |
+| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret (optional) |
+
+## Google sign-in
+
+Login and register pages have a **Continue with Google** button.
+
+1. In console.cloud.google.com create a project, then APIs & Services > OAuth consent screen (External). Add your Gmail as a test user while the app is in Testing.
+2. Credentials > Create credentials > OAuth client ID > Web application.
+3. Authorised JavaScript origins: your Vercel URL and `http://localhost:3000`.
+4. Authorised redirect URIs: `https://YOUR-SITE.vercel.app/api/auth/google/callback` and `http://localhost:3000/api/auth/google/callback`.
+5. Add `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in Vercel (Settings > Environment Variables) and redeploy.
+
+How it behaves:
+
+- New Google sign-ups are always customers. Staff still register with the staff code.
+- If the Google email already has an account, the two are linked and the account keeps its role (customer, staff or rider).
+- Only Google emails that Google reports as verified are accepted.
+- Google-only accounts have no password, so email login tells them to use Google.
+- The deploy runs `prisma db push`, which makes `passwordHash` optional and adds a `googleId` column. Nothing is deleted.
+- The redirect URI uses `APP_URL` if it is set, otherwise the address the visitor used. It must match Google's list exactly.
 
 ## Staff accounts
 
