@@ -18,7 +18,6 @@
   --color-sand: #F5F3EA;
   --color-earth: #1D302C;
   --color-muted-gold: #B88A35;
-
   --color-forest: #173B38;
   --color-amber: #E9AD35;
   --color-ivory: #F5F3EA;
@@ -74,7 +73,6 @@
 ========================================= */
 
 @layer components {
-
   .field {
     @apply w-full border border-line bg-white px-3 py-2.5 text-earth
     placeholder:text-dim transition-colors duration-200;
@@ -98,7 +96,7 @@
   }
 
   .btn:hover {
-    box-shadow: 0 8px 20px rgba(23, 59, 56, 0.16);
+    box-shadow: 0 8px 24px rgba(23, 59, 56, 0.2);
   }
 
   .btn-ghost {
@@ -116,19 +114,23 @@
     hover:-translate-y-0.5 active:translate-y-0;
   }
 
+  .btn-amber:hover {
+    box-shadow: 0 10px 28px rgba(233, 173, 53, 0.25);
+  }
+
   .panel {
     @apply rounded-xl border border-line bg-white;
   }
 
   .card-interactive {
     @apply rounded-xl border border-line bg-white
-    transition-all duration-300;
+    transition-all duration-500;
   }
 
   .card-interactive:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 16px 35px rgba(23, 59, 56, 0.09);
-    border-color: rgba(233, 173, 53, 0.65);
+    transform: translateY(-7px);
+    box-shadow: 0 20px 45px rgba(23, 59, 56, 0.12);
+    border-color: rgba(233, 173, 53, 0.7);
   }
 
   .section-label {
@@ -137,31 +139,81 @@
 }
 
 /* =========================================
-   ANIMATIONS
+   CINEMATIC MOTION SYSTEM
 ========================================= */
 
-/* Fade in */
+/*
+  Scroll reveal elements remain visible until
+  the motion controller is initialized.
+*/
+
+.motion-ready .motion-reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(38px);
+}
+
+.motion-reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 850ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 850ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.motion-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Directional reveals */
+
+.motion-left {
+  transform: translateX(-45px);
+}
+
+.motion-right {
+  transform: translateX(45px);
+}
+
+.motion-scale {
+  transform: translateY(20px) scale(0.94);
+}
+
+.motion-reveal.is-visible.motion-left,
+.motion-reveal.is-visible.motion-right {
+  transform: translateX(0);
+}
+
+.motion-reveal.is-visible.motion-scale {
+  transform: translateY(0) scale(1);
+}
+
+/* Staggered children */
+
+.motion-stagger > * {
+  transition-delay: var(--motion-delay, 0ms);
+}
+
+/* =========================================
+   INTRO ANIMATIONS
+========================================= */
 
 @keyframes ethereal-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .animate-fade {
-  animation: ethereal-fade 0.8s ease-out both;
+  animation: ethereal-fade 1s ease-out both;
 }
-
-/* Fade and slide upwards */
 
 @keyframes ethereal-rise {
   from {
     opacity: 0;
-    transform: translateY(25px);
+    transform: translateY(35px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -169,68 +221,117 @@
 }
 
 .animate-rise {
-  animation: ethereal-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: ethereal-rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Staggered animation delays */
+@keyframes ethereal-slide {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
 
-.delay-100 {
-  animation-delay: 100ms;
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
-.delay-200 {
-  animation-delay: 200ms;
+.animate-slide {
+  animation: ethereal-slide 850ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.delay-300 {
-  animation-delay: 300ms;
-}
+/* Stagger utilities */
 
-.delay-500 {
-  animation-delay: 500ms;
-}
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-500 { animation-delay: 500ms; }
 
-/* Floating delivery elements */
+/* =========================================
+   FLOATING ELEMENTS
+========================================= */
 
 @keyframes ethereal-float {
   0%, 100% {
     transform: translateY(0);
   }
+
   50% {
-    transform: translateY(-12px);
+    transform: translateY(-14px);
   }
 }
 
 .animate-float {
-  animation: ethereal-float 4s ease-in-out infinite;
+  animation: ethereal-float 5s ease-in-out infinite;
 }
 
-/* Subtle amber glow */
+@keyframes ethereal-float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -22px, 0);
+  }
+}
+
+.animate-float-slow {
+  animation: ethereal-float-slow 8s ease-in-out infinite;
+}
+
+/* =========================================
+   AMBIENT BACKGROUND EFFECTS
+========================================= */
+
+@keyframes ambient-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(18px, -20px, 0) scale(1.08);
+  }
+}
+
+.ambient-orb {
+  animation: ambient-drift 12s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ambient-orb-slow {
+  animation-duration: 18s;
+  animation-delay: -5s;
+}
+
+/* Soft glowing effect */
 
 @keyframes ethereal-glow {
   0%, 100% {
-    box-shadow: 0 0 10px rgba(233, 173, 53, 0.12);
+    box-shadow: 0 0 12px rgba(233, 173, 53, 0.12);
   }
+
   50% {
-    box-shadow: 0 0 25px rgba(233, 173, 53, 0.35);
+    box-shadow:
+      0 0 24px rgba(233, 173, 53, 0.3),
+      0 0 48px rgba(233, 173, 53, 0.08);
   }
 }
 
 .animate-glow {
-  animation: ethereal-glow 3s ease-in-out infinite;
+  animation: ethereal-glow 3.5s ease-in-out infinite;
 }
 
-/* Moving delivery vehicle */
+/* =========================================
+   DELIVERY VEHICLE ANIMATIONS
+========================================= */
 
 @keyframes delivery-drive {
-  0% {
-    transform: translateX(-15px);
+  0%, 100% {
+    transform: translateX(-12px);
   }
+
   50% {
-    transform: translateX(15px);
-  }
-  100% {
-    transform: translateX(-15px);
+    transform: translateX(12px);
   }
 }
 
@@ -238,31 +339,57 @@
   animation: delivery-drive 5s ease-in-out infinite;
 }
 
-/* Moving location indicator */
+@keyframes wheel-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.wheel-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wheel-rotate 1.4s linear infinite;
+}
+
+/* =========================================
+   LOCATION AND ROUTE ANIMATIONS
+========================================= */
 
 @keyframes location-pulse {
   0% {
     box-shadow: 0 0 0 0 rgba(233, 173, 53, 0.5);
   }
+
   70% {
-    box-shadow: 0 0 0 12px rgba(233, 173, 53, 0);
+    box-shadow: 0 0 0 13px rgba(233, 173, 53, 0);
   }
+
   100% {
     box-shadow: 0 0 0 0 rgba(233, 173, 53, 0);
   }
 }
 
 .animate-location {
-  animation: location-pulse 2s infinite;
+  animation: location-pulse 2.2s infinite;
 }
 
-/* Animated route */
+@keyframes pin-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
 
-.route {
-  stroke-dasharray: 1000;
-  stroke-dashoffset: 1000;
-  animation: draw 2.4s ease-out 0.3s forwards;
+  50% {
+    transform: translateY(-7px);
+  }
 }
+
+.pin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pin-bounce 2.5s ease-in-out infinite;
+}
+
+/* Route drawing */
 
 @keyframes draw {
   to {
@@ -270,34 +397,139 @@
   }
 }
 
-/* Destination pin */
-
-.pin {
-  opacity: 0;
-  animation: show 0.4s ease-out 2.6s forwards;
+.route {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: draw 3s cubic-bezier(0.65, 0, 0.35, 1) 0.4s forwards;
 }
 
-@keyframes show {
+/* Moving route highlight */
+
+@keyframes route-glide {
   to {
-    opacity: 1;
+    stroke-dashoffset: -40;
   }
 }
 
-/* Gentle horizontal movement */
+.route-pulse {
+  stroke-dasharray: 8 14;
+  animation: route-glide 2s linear infinite;
+}
 
-@keyframes ethereal-slide {
+/* =========================================
+   SHIMMER AND HIGHLIGHT EFFECTS
+========================================= */
+
+@keyframes shimmer {
   from {
-    transform: translateX(-10px);
-    opacity: 0;
+    background-position: 200% 0;
   }
+
   to {
-    transform: translateX(0);
-    opacity: 1;
+    background-position: -200% 0;
   }
 }
 
-.animate-slide {
-  animation: ethereal-slide 0.7s ease-out both;
+.animate-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+.shine-effect {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.shine-effect::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-20deg);
+  animation: shine 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* =========================================
+   INTERACTIVE HOVER EFFECTS
+========================================= */
+
+.hover-lift {
+  transition:
+    transform 450ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 450ms ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 38px rgba(23, 59, 56, 0.12);
+}
+
+.image-zoom {
+  overflow: hidden;
+}
+
+.image-zoom img {
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.image-zoom:hover img {
+  transform: scale(1.07);
+}
+
+/* =========================================
+   TRACKING ANIMATIONS
+========================================= */
+
+@keyframes tracking-progress {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: var(--progress, 100%);
+  }
+}
+
+.tracking-progress {
+  animation: tracking-progress 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes status-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  70% {
+    transform: scale(1.12);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.status-pop {
+  animation: status-pop 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* =========================================
@@ -352,6 +584,11 @@
     transition-duration: 0.01ms !important;
   }
 
+  .motion-ready .motion-reveal:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+  }
+
   .route {
     animation: none;
     stroke-dashoffset: 0;
@@ -359,7 +596,24 @@
 
   .pin {
     animation: none;
-    opacity: 1;
   }
-    }
-  
+}
+
+/* =========================================
+   SMALL SCREEN OPTIMIZATION
+========================================= */
+
+@media (max-width: 640px) {
+  .ambient-orb {
+    animation-duration: 16s;
+  }
+
+  .card-interactive:hover {
+    transform: translateY(-3px);
+  }
+
+  .motion-ready .motion-reveal:not(.is-visible) {
+    transform: translateY(20px);
+  }
+   }
+   
