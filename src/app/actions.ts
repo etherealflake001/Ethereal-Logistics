@@ -65,7 +65,8 @@ export async function register(
 
   if (code && code !== process.env.STAFF_ACCESS_CODE) {
     return {
-      error: "That staff code is not valid. Leave it empty if you are a customer.",
+      error:
+        "That staff code is not valid. Leave it empty if you are a customer.",
       values,
     };
   }
@@ -76,7 +77,8 @@ export async function register(
     })
   ) {
     return {
-      error: "An account with this email already exists. Log in instead.",
+      error:
+        "An account with this email already exists. Log in instead.",
       values,
     };
   }
@@ -143,7 +145,7 @@ export async function logout() {
   redirect("/");
 }
 
-// BOOK SHIPMENT
+// BOOK DOMESTIC SHIPMENT
 export async function bookShipment(
   _: FormState,
   fd: FormData
@@ -395,8 +397,8 @@ export async function assignRider(fd: FormData) {
   revalidatePath("/staff");
   revalidatePath("/rider");
   revalidatePath("/dashboard");
-      }
-     
+}
+
 // REQUEST INTERNATIONAL SHIPPING QUOTE
 export async function requestInternationalQuote(
   _: FormState,
@@ -408,37 +410,48 @@ export async function requestInternationalQuote(
     originCity: val(fd, "originCity"),
     originAddress: val(fd, "originAddress"),
     originPostalCode: val(fd, "originPostalCode"),
+
     destinationCountry: val(fd, "destinationCountry"),
     destinationRegion: val(fd, "destinationRegion"),
     destinationCity: val(fd, "destinationCity"),
     destinationAddress: val(fd, "destinationAddress"),
     destinationPostalCode: val(fd, "destinationPostalCode"),
+
     transportMode: val(fd, "transportMode"),
     weight: val(fd, "weight"),
     length: val(fd, "length"),
     width: val(fd, "width"),
     height: val(fd, "height"),
+
     cargoDescription: val(fd, "cargoDescription"),
     customerNote: val(fd, "customerNote"),
   };
 
   const kg = Number(values.weight);
-  const length = values.length ? Number(values.length) : null;
-  const width = values.width ? Number(values.width) : null;
-  const height = values.height ? Number(values.height) : null;
+
+  const length = values.length
+    ? Number(values.length)
+    : null;
+
+  const width = values.width
+    ? Number(values.width)
+    : null;
+
+  const height = values.height
+    ? Number(values.height)
+    : null;
 
   if (
     !values.originCountry ||
-    !values.originRegion ||
     !values.originCity ||
     !values.originAddress ||
     !values.destinationCountry ||
-    !values.destinationRegion ||
     !values.destinationCity ||
     !values.destinationAddress
   ) {
     return {
-      error: "Complete all required origin and destination address fields.",
+      error:
+        "Complete all required origin and destination address fields.",
       values,
     };
   }
@@ -448,7 +461,8 @@ export async function requestInternationalQuote(
     values.destinationCountry.toLowerCase()
   ) {
     return {
-      error: "International shipping requires two different countries. Use domestic booking for shipments within one country.",
+      error:
+        "International shipping requires two different countries. Use domestic booking for shipments within one country.",
       values,
     };
   }
@@ -501,25 +515,33 @@ export async function requestInternationalQuote(
     data: {
       reference,
       userId: user.id,
+
       originCountry: values.originCountry,
       originCity: values.originCity,
       originAddress: [
         values.originAddress,
         values.originRegion,
         values.originPostalCode,
-      ].filter(Boolean).join(", "),
+      ]
+        .filter(Boolean)
+        .join(", "),
+
       destinationCountry: values.destinationCountry,
       destinationCity: values.destinationCity,
       destinationAddress: [
         values.destinationAddress,
         values.destinationRegion,
         values.destinationPostalCode,
-      ].filter(Boolean).join(", "),
+      ]
+        .filter(Boolean)
+        .join(", "),
+
       transportMode: values.transportMode as "AIR" | "OCEAN",
       weightKg: kg,
       lengthCm: length,
       widthCm: width,
       heightCm: height,
+
       cargoDescription: values.cargoDescription,
       customerNote: values.customerNote || null,
     },
@@ -532,7 +554,4 @@ export async function requestInternationalQuote(
     ok: `Your international quote request has been submitted. Reference: ${reference}`,
   };
   }
-  return {
-    ok: `Your international quote request has been submitted. Reference: ${reference}`,
-  };
-
+    
