@@ -543,4 +543,82 @@ export default function HomePage() {
             {gallery.map((item) => (
               <article
                 key={item.src}
-                className="grou
+                
+                className="group overflow-hidden rounded-2xl"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#F5F3EA]">
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+                <p className="mt-3 font-semibold text-[#173B38]">
+                  {item.alt}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ABOUT */}
+      <section className="bg-[#F5F3EA] py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-2">
+          <div>
+            <p className="text-sm font-bold tracking-[0.2em] text-[#B17C17]">
+              THE ETHEREAL DIFFERENCE
+            </p>
+            <h2 className="mt-3 text-4xl font-bold text-[#173B38] md:text-5xl">
+              Every package has a story.
+            </h2>
+            <p className="mt-5 leading-8 text-[#68736E]">
+              Whether it is a personal parcel, an important document or a
+              business shipment, we believe moving it should feel simple.
+              Our goal is to make logistics more accessible and dependable.
+            </p>
+            <Link
+              href="/book"
+              className="mt-8 inline-flex rounded-full bg-[#173B38] px-7 py-4 font-semibold text-white transition-all hover:-translate-y-1"
+            >
+              Ship with us →
+            </Link>
+          </div>
+
+          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
+            <Image
+              src="/images/rider-parking.jpg"
+              alt="Ethereal Logistics delivery operations"
+              fill
+              className="object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* FINAL CALL TO ACTION */}
+      <section className="bg-[#E9AD35] py-20">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-6 md:flex-row md:items-center">
+          <div>
+            <p className="font-semibold text-[#173B38]">
+              READY WHEN YOU ARE
+            </p>
+            <h2 className="mt-2 text-4xl font-bold text-[#173B38] md:text-5xl">
+              Let&apos;s get it moving.
+            </h2>
+          </div>
+
+          <Link
+            href="/book"
+            className="inline-flex items-center gap-3 rounded-full bg-[#173B38] px-8 py-4 font-semibold text-white transition-transform hover:-translate-y-1"
+          >
+            Get a quote <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </section>
+
+    </main>
+  );
+}
+
