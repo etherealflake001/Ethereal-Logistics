@@ -1,3 +1,4 @@
+
 generator client {
   provider = "prisma-client-js"
 }
@@ -27,16 +28,30 @@ enum PaymentStatus {
   SUCCESS
 }
 
+enum InternationalTransportMode {
+  AIR
+  OCEAN
+}
+
+enum InternationalQuoteStatus {
+  PENDING
+  UNDER_REVIEW
+  QUOTED
+  ACCEPTED
+  DECLINED
+}
+
 model User {
-  id           String     @id @default(cuid())
-  name         String
-  email        String     @unique
-  passwordHash String?
-  googleId     String?
-  role         Role       @default(CUSTOMER)
-  createdAt    DateTime   @default(now())
-  shipments    Shipment[] @relation("CustomerShipments")
-  riderJobs    Shipment[] @relation("RiderJobs")
+  id                        String                     @id @default(cuid())
+  name                      String
+  email                     String                     @unique
+  passwordHash              String?
+  googleId                  String?
+  role                      Role                       @default(CUSTOMER)
+  createdAt                 DateTime                   @default(now())
+  shipments                 Shipment[]                 @relation("CustomerShipments")
+  riderJobs                 Shipment[]                 @relation("RiderJobs")
+  internationalQuoteRequests InternationalQuoteRequest[]
 }
 
 model Shipment {
@@ -73,4 +88,40 @@ model Payment {
   status     PaymentStatus @default(PENDING)
   paidAt     DateTime?
   createdAt  DateTime      @default(now())
+}
+
+model InternationalQuoteRequest {
+  id                  String                     @id @default(cuid())
+  reference           String                     @unique
+  userId              String
+  user                User                       @relation(fields: [userId], references: [id])
+
+  originCountry       String
+  originCity          String
+  originAddress       String
+
+  destinationCountry  String
+  destinationCity     String
+  destinationAddress  String
+
+  transportMode       InternationalTransportMode
+  weightKg            Float
+  lengthCm            Float?
+  widthCm             Float?
+  heightCm            Float?
+
+  cargoDescription    String
+  customerNote        String?
+
+  status              InternationalQuoteStatus  @default(PENDING)
+  quotedAmount        Int?
+  quotedCurrency      String?
+  staffNote           String?
+
+  createdAt           DateTime                   @default(now())
+  updatedAt           DateTime                   @updatedAt
+
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
 }
