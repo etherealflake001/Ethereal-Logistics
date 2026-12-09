@@ -8,7 +8,7 @@ const services = [
     number: "01",
     title: "Air Freight",
     description:
-      "Fast international shipping for parcels, documents and time-sensitive cargo, connecting destinations across borders.",
+      "Fast international shipping for parcels, documents and time-sensitive cargo.",
     tag: "INTERNATIONAL AIR",
     symbol: "✈",
   },
@@ -16,7 +16,7 @@ const services = [
     number: "02",
     title: "Ocean Freight",
     description:
-      "A practical solution for larger shipments and commercial cargo travelling between international ports.",
+      "A practical transportation option for larger shipments and commercial cargo.",
     tag: "GLOBAL SEA FREIGHT",
     symbol: "🚢",
   },
@@ -24,40 +24,72 @@ const services = [
     number: "03",
     title: "Local Delivery",
     description:
-      "Reliable pickup and last-mile delivery for shipments within our local service areas.",
+      "Reliable pickup and last-mile delivery within our local service areas.",
     tag: "DOMESTIC DELIVERY",
     symbol: "📦",
   },
 ];
 
 const steps = [
-  ["Request a quote", "Enter your collection and destination details to explore shipping options."],
-  ["Confirm your shipment", "Review your quote and complete the booking process."],
-  ["We collect your parcel", "Your shipment begins its journey through the selected transport network."],
-  ["Delivery to destination", "Follow your shipment using its tracking ID."],
+  {
+    number: "01",
+    title: "Request a quote",
+    description:
+      "Enter your collection and destination details to explore shipping options.",
+  },
+  {
+    number: "02",
+    title: "Confirm your shipment",
+    description:
+      "Review your available quote and complete the booking process.",
+  },
+  {
+    number: "03",
+    title: "We collect your parcel",
+    description:
+      "Your shipment begins its journey through the selected transport network.",
+  },
+  {
+    number: "04",
+    title: "Delivery to destination",
+    description:
+      "Follow your shipment using its tracking ID.",
+  },
 ];
 
 const gallery = [
-  ["rider-smile.jpg", 390, 280, "A smiling delivery rider in a red shirt sitting on a scooter", "md:col-span-2"],
-  ["riders-lineup.jpg", 515, 388, "A line of riders on motorbikes with delivery boxes", "md:col-span-2"],
-  ["riders-parked.jpg", 684, 448, "Delivery riders waiting beside parked motorbikes", "md:col-span-2"],
-  ["courier-helmet.jpg", 678, 452, "A smiling courier in a cycling helmet", "md:col-span-3"],
-  ["parcel-handover.jpg", 679, 450, "A rider handing a parcel to a customer", "col-span-2 md:col-span-3"],
-] as const;
+  {
+    image: "rider-smile.jpg",
+    alt: "A smiling delivery rider sitting on a scooter",
+    className: "md:col-span-2",
+  },
+  {
+    image: "riders-lineup.jpg",
+    alt: "Delivery riders on motorbikes with delivery boxes",
+    className: "md:col-span-2",
+  },
+  {
+    image: "riders-parked.jpg",
+    alt: "Delivery riders waiting beside parked motorbikes",
+    className: "md:col-span-2",
+  },
+  {
+    image: "courier-helmet.jpg",
+    alt: "A courier wearing a delivery helmet",
+    className: "md:col-span-3",
+  },
+  {
+    image: "parcel-handover.jpg",
+    alt: "A rider handing a parcel to a customer",
+    className: "md:col-span-3",
+  },
+];
 
 function GlobalJourneyAnimation() {
   return (
-    <div className="global-journey relative mx-auto w-full max-w-[620px] overflow-hidden rounded-2xl border border-white/10 bg-[#102D2B]/80 p-2 sm:p-4">
+    <div className="global-journey relative mx-auto w-full max-w-[620px] overflow-hidden rounded-2xl border border-white/10 bg-[#102D2B] p-2 sm:p-4">
       <style>{`
-        .global-journey {
-          isolation: isolate;
-        }
-
-        .journey-scene {
-          animation-duration: 24s;
-          animation-iteration-count: infinite;
-          animation-timing-function: ease-in-out;
-        }
+        .global-journey { isolation: isolate; }
 
         .journey-parcel {
           animation: parcelDrop 24s infinite;
@@ -173,8 +205,10 @@ function GlobalJourneyAnimation() {
             animation: none !important;
           }
 
+          .journey-parcel { opacity: 1; }
           .journey-truck { opacity: 1; }
-          .journey-ship, .journey-plane { opacity: .75; }
+          .journey-ship { opacity: .8; }
+          .journey-plane { opacity: .8; }
           .journey-destination { opacity: 1; }
         }
       `}</style>
@@ -192,14 +226,14 @@ function GlobalJourneyAnimation() {
             </span>
             <span className="flex items-center gap-2 text-[9px] font-semibold tracking-wider text-white/60 sm:text-[10px]">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[#E9AD35]" />
-              GLOBAL SHIPPING
+              INTERNATIONAL SHIPPING
             </span>
           </div>
 
           <svg
             viewBox="0 0 620 390"
             role="img"
-            aria-label="Animated international shipping journey showing a parcel being collected by truck, transported by cargo ship and aircraft, and delivered to its destination."
+            aria-label="Animated parcel shipping journey by truck, cargo ship and aircraft."
             className="relative mt-2 w-full"
           >
             <defs>
@@ -222,18 +256,17 @@ function GlobalJourneyAnimation() {
 
             <rect width="620" height="390" fill="url(#globalGrid)" />
 
-            {/* Moving clouds */}
             <g className="journey-cloud" opacity=".35" fill="#F5F3EA">
               <ellipse cx="110" cy="76" rx="35" ry="9" />
               <ellipse cx="130" cy="70" rx="20" ry="13" />
               <ellipse cx="430" cy="110" rx="40" ry="8" />
             </g>
+
             <g className="journey-cloud-two" opacity=".2" fill="#F5F3EA">
               <ellipse cx="330" cy="55" rx="38" ry="8" />
               <ellipse cx="350" cy="48" rx="22" ry="12" />
             </g>
 
-            {/* International route */}
             <path
               d="M65 260 C160 90 250 100 310 190 S470 280 555 100"
               fill="none"
@@ -242,6 +275,7 @@ function GlobalJourneyAnimation() {
               strokeDasharray="5 10"
               opacity=".3"
             />
+
             <path
               d="M65 260 C160 90 250 100 310 190 S470 280 555 100"
               fill="none"
@@ -251,7 +285,6 @@ function GlobalJourneyAnimation() {
               pathLength="1000"
             />
 
-            {/* Parcel dropping into the journey */}
             <g className="journey-parcel">
               <path d="M275 105 L310 86 L345 105 L310 124 Z" fill="#F5D58A" />
               <path d="M275 105 V143 L310 162 V124 Z" fill="#C88C23" />
@@ -261,7 +294,6 @@ function GlobalJourneyAnimation() {
               <rect x="302" y="133" width="16" height="12" rx="2" fill="#F5F3EA" />
             </g>
 
-            {/* Truck stage */}
             <g className="journey-truck">
               <ellipse cx="290" cy="291" rx="115" ry="12" fill="#061C19" opacity=".45" />
               <rect x="190" y="205" width="190" height="76" rx="9" fill="url(#truckPaint)" />
@@ -274,17 +306,13 @@ function GlobalJourneyAnimation() {
               <circle cx="235" cy="282" r="7" fill="#A5B49B" />
               <circle cx="410" cy="282" r="16" fill="#102D2B" />
               <circle cx="410" cy="282" r="7" fill="#A5B49B" />
-              <path d="M145 235 H175 M130 251 H175 M150 267 H175" stroke="#E9AD35" strokeWidth="3" strokeLinecap="round" opacity=".8" />
             </g>
 
-            {/* Ocean */}
             <path d="M0 290 Q80 278 160 290 T320 290 T480 290 T640 290 V390 H0Z" fill="#0B3434" opacity=".8" />
             <path d="M0 310 Q80 300 160 310 T320 310 T480 310 T640 310" fill="none" stroke="#A5B49B" strokeWidth="2" opacity=".25" className="journey-wave" />
             <path d="M0 335 Q80 325 160 335 T320 335 T480 335 T640 335" fill="none" stroke="#A5B49B" strokeWidth="2" opacity=".2" className="journey-wave-two" />
 
-            {/* Ship stage */}
             <g className="journey-ship">
-              <path d="M150 272 H480 L448 320 H190Z" fill="#D5DAD0" />
               <path d="M150 272 H480 L448 320 H190Z" fill="#173B38" stroke="#E9AD35" strokeWidth="2" />
               <rect x="195" y="228" width="55" height="42" fill="#D69B2D" />
               <rect x="254" y="228" width="55" height="42" fill="#A5B49B" />
@@ -293,21 +321,19 @@ function GlobalJourneyAnimation() {
               <rect x="427" y="245" width="38" height="25" fill="#F5F3EA" />
               <path d="M435 245 V220 H455 V245" fill="#F5F3EA" />
               <rect x="442" y="225" width="7" height="8" fill="#173B38" />
-              <path d="M205 238 H240 M264 238 H299 M323 238 H358 M382 238 H417" stroke="#173B38" strokeWidth="3" opacity=".5" />
-              <path d="M180 320 Q250 334 320 320 T460 320" stroke="#E9AD35" strokeWidth="3" fill="none" opacity=".5" />
             </g>
 
-            {/* Aircraft stage */}
             <g className="journey-plane">
-              <ellipse cx="320" cy="180" rx="110" ry="12" fill="#061C19" opacity=".15" />
-              <path d="M125 184 L278 171 L330 115 Q338 108 345 115 L318 171 L450 159 L480 168 L318 192 L280 243 Q270 250 263 243 L278 192 L125 184Z" fill="url(#planePaint)" />
-              <path d="M125 184 L278 171 L330 115 Q338 108 345 115 L318 171 L450 159 L480 168 L318 192 L280 243 Q270 250 263 243 L278 192 L125 184Z" stroke="#E9AD35" strokeWidth="2" fillOpacity=".96" />
+              <path
+                d="M125 184 L278 171 L330 115 Q338 108 345 115 L318 171 L450 159 L480 168 L318 192 L280 243 Q270 250 263 243 L278 192 L125 184Z"
+                fill="url(#planePaint)"
+                stroke="#E9AD35"
+                strokeWidth="2"
+              />
               <path d="M165 180 L255 177 M350 170 L430 165" stroke="#173B38" strokeWidth="3" opacity=".5" />
-              <path d="M300 174 L315 174 L320 185 L300 185Z" fill="#E9AD35" />
               <text x="365" y="181" fill="#173B38" fontSize="10" fontWeight="bold" letterSpacing="2">ETHEREAL</text>
             </g>
 
-            {/* Destination */}
             <g className="journey-destination">
               <circle cx="555" cy="100" r="32" fill="#E9AD35" opacity=".12" className="journey-glow" />
               <circle cx="555" cy="100" r="18" fill="#E9AD35" />
@@ -322,8 +348,12 @@ function GlobalJourneyAnimation() {
 
           <div className="relative flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-2 py-4">
             <div>
-              <p className="text-[9px] font-bold tracking-[0.2em] text-[#E9AD35]">FROM COLLECTION TO ARRIVAL</p>
-              <p className="mt-1 text-sm font-semibold text-white">One journey. Multiple connections.</p>
+              <p className="text-[9px] font-bold tracking-[0.2em] text-[#E9AD35]">
+                FROM COLLECTION TO ARRIVAL
+              </p>
+              <p className="mt-1 text-sm font-semibold text-white">
+                One journey. Multiple connections.
+              </p>
             </div>
             <span className="rounded-full border border-[#E9AD35]/30 bg-[#E9AD35]/10 px-3 py-2 text-[9px] font-bold tracking-wider text-[#F5D58A]">
               MOVING WHAT MATTERS
@@ -338,7 +368,6 @@ function GlobalJourneyAnimation() {
 export default function Home() {
   return (
     <main className="overflow-hidden">
-
       {/* HERO */}
       <section className="relative isolate overflow-hidden rounded-2xl bg-[#173B38] px-6 py-14 text-white sm:px-10 md:py-20 lg:px-16">
         <div className="pointer-events-none absolute inset-0 -z-10 opacity-20">
@@ -350,7 +379,7 @@ export default function Home() {
         <div className="grid items-center gap-12 lg:grid-cols-[.9fr_1.1fr]">
           <div className="relative z-10 animate-rise">
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2">
-              <span className="h-2 w-2 animate-location rounded-full bg-[#E9AD35]" />
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#E9AD35]" />
               <span className="text-xs font-semibold tracking-[0.16em] text-[#F5F3EA]">
                 CONNECTING DESTINATIONS
               </span>
@@ -365,9 +394,8 @@ export default function Home() {
             </h1>
 
             <p className="mt-6 max-w-lg text-base leading-8 text-white/75 sm:text-lg">
-              From local collections to international destinations, move your
-              parcels with air freight, ocean freight and dependable delivery
-              solutions.
+              From local collections to international destinations, explore
+              air freight, ocean freight and dependable delivery solutions.
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">
@@ -384,7 +412,7 @@ export default function Home() {
 
             <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-6 text-sm text-white/65">
               <span>✓ Secure payments</span>
-              <span>✓ Air and ocean freight</span>
+              <span>✓ Air and ocean freight options</span>
               <span>✓ Shipment tracking</span>
             </div>
           </div>
@@ -414,10 +442,10 @@ export default function Home() {
               name="id"
               required
               aria-label="Tracking ID"
-              placeholder="Enter your tracking ID, e.g. ETH-1A2B3C4D"
+              placeholder="Enter your tracking ID"
               className="field min-w-0 flex-1 rounded-md"
             />
-            <button className="btn shrink-0">
+            <button type="submit" className="btn shrink-0">
               Track parcel <span aria-hidden="true">→</span>
             </button>
           </form>
@@ -425,7 +453,7 @@ export default function Home() {
       </section>
 
       {/* SERVICES */}
-      <section id="services" className="mt-24">
+      <section id="services" className="mx-auto mt-24 max-w-7xl px-5 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div>
             <p className="section-label">WHAT WE OFFER</p>
@@ -437,7 +465,10 @@ export default function Home() {
               deliveries, wherever the journey takes them.
             </p>
           </div>
-          <Link href="/book" className="font-semibold text-olive underline underline-offset-4 hover:text-[#B88A35]">
+          <Link
+            href="/book"
+            className="font-semibold text-olive underline underline-offset-4 hover:text-[#B88A35]"
+          >
             Explore shipping options →
           </Link>
         </div>
@@ -452,4 +483,30 @@ export default function Home() {
                 <span className="text-4xl font-bold text-[#D9DED5] transition-colors group-hover:text-[#E9AD35]">
                   {service.number}
                 </span>
-                <span className="t
+                <span className="text-3xl" aria-hidden="true">
+                  {service.symbol}
+                </span>
+              </div>
+
+              <p className="mt-8 text-[10px] font-bold tracking-[0.2em] text-[#B88A35]">
+                {service.tag}
+              </p>
+
+              <h3 className="mt-3 text-2xl font-bold text-[#173B38]">
+                {service.title}
+              </h3>
+
+              <p className="mt-3 min-h-20 leading-7 text-dim">
+                {service.description}
+              </p>
+
+              <Link
+                href="/book"
+                className="mt-7 inline-flex items-center gap-2 font-semibold text-[#173B38] transition-all group-hover:gap-4"
+              >
+                Get a quote <span aria-hidden="true">→</span>
+              </Link>
+            </article>
+          ))}
+        </div>
+      </secti
