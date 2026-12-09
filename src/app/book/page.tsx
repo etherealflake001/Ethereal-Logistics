@@ -546,8 +546,6 @@ export default function BookPage() {
                         step="0.1"
                         placeholder="Optional"
                       />
-                    </div>
-
-                    <div>
-                      <label htmlFor="cargoDescription" className="label">
-                        What are you
+                    </div> <label htmlFor="cargoDescription" className="label">
+  What are you shipping?
+</label>
