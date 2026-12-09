@@ -532,4 +532,7 @@ export async function requestInternationalQuote(
     ok: `Your international quote request has been submitted. Reference: ${reference}`,
   };
   }
+  return {
+    ok: `Your international quote request has been submitted. Reference: ${reference}`,
+  };
 
