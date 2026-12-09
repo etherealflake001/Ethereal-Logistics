@@ -520,4 +520,32 @@ export default function Home() {
 
             <div>
               <dt className="text-xs font-semibold uppercase tracking-wider text-dim">Hours</dt>
-              <dd cl
+              
+<dd className="mt-1 font-medium text-earth">
+  Monday – Saturday, 8:00 AM – 6:00 PM
+</dd>
+</div>
+</dl>
+</div>
+</section>
+
+{/* FINAL CTA */}
+<section className="mt-24 rounded-2xl bg-[#173B38] px-6 py-14 text-center text-white sm:px-10">
+  <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#E9AD35]">
+    READY WHEN YOU ARE
+  </p>
+  <h2 className="mt-4 text-4xl font-bold text-[#F5F3EA] sm:text-5xl">
+    Let's get your parcel moving.
+  </h2>
+  <p className="mx-auto mt-5 max-w-xl leading-7 text-white/70">
+    From booking to delivery, we're here to make every journey simpler.
+  </p>
+  <Link href="/book" className="btn-amber mt-8">
+    Book your shipment →
+  </Link>
+</section>
+
+</main>
+);
+}
+
