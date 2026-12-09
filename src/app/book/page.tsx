@@ -546,6 +546,160 @@ export default function BookPage() {
                         step="0.1"
                         placeholder="Optional"
                       />
-                    </div> <label htmlFor="cargoDescription" className="label">
-  What are you shipping?
-</label>
+                    <div>
+                      <label htmlFor="cargoDescription" className="label">
+                        What are you shipping?
+                      </label>
+                      <textarea
+                        id="cargoDescription"
+                        name="cargoDescription"
+                        required
+                        rows={4}
+                        placeholder="Describe the items, quantity and packaging..."
+                        className={fieldClass}
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="customerNote" className="label">
+                        Additional instructions
+                      </label>
+                      <textarea
+                        id="customerNote"
+                        name="customerNote"
+                        rows={3}
+                        placeholder="Anything else our shipping team should know? (Optional)"
+                        className={fieldClass}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {internationalState?.error && (
+                  <div
+                    role="alert"
+                    className="rounded-2xl border border-red-300 bg-red-50 px-5 py-4 text-sm text-red-800"
+                  >
+                    {internationalState.error}
+                  </div>
+                )}
+
+                {internationalState?.ok && (
+                  <div
+                    role="status"
+                    className="rounded-2xl border border-green-300 bg-green-50 px-5 py-4 text-sm leading-7 text-green-900"
+                  >
+                    <strong>Request received!</strong>
+                    <br />
+                    {internationalState.ok}
+                    <br />
+                    Our team will review your shipment details and
+                    prepare a quote.
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={internationalPending}
+                  className="w-full rounded-full bg-[#173B38] px-7 py-5 font-semibold text-[#F5F3EA] shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#24534D] hover:shadow-xl disabled:opacity-50"
+                >
+                  {internationalPending
+                    ? "Submitting your request..."
+                    : "Request international shipping quote →"}
+                </button>
+
+                <p className="text-center text-xs leading-6 text-[#65736A]">
+                  International shipping prices are confirmed by our
+                  team. Submitting this form does not charge you or
+                  create a paid shipment.
+                </p>
+              </form>
+            </section>
+
+            <aside className="h-fit lg:sticky lg:top-28">
+              <div className="relative overflow-hidden rounded-3xl bg-[#173B38] p-7 text-[#F5F3EA] shadow-[0_20px_55px_rgba(23,59,56,0.18)]">
+                <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full border border-white/10" />
+                <div className="pointer-events-none absolute -bottom-16 -left-12 h-48 w-48 rounded-full bg-[#E9AD35]/10 blur-2xl" />
+
+                <div className="relative">
+                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D6CDAF]">
+                    Worldwide delivery
+                  </span>
+
+                  <div className="my-8 flex items-center justify-center gap-5 text-5xl">
+                    <span className="animate-float">📦</span>
+                    <span className="text-3xl text-[#E9AD35]">✈️</span>
+                    <span className="animate-float">🌍</span>
+                  </div>
+
+                  <h2 className="font-display text-3xl font-bold">
+                    Your shipment,
+                    <span className="block text-[#E9AD35]">
+                      beyond borders.
+                    </span>
+                  </h2>
+
+                  <p className="mt-4 text-sm leading-7 text-[#D6CDAF]">
+                    From local collection to international
+                    destinations, we'll help coordinate your shipment.
+                  </p>
+
+                  <div className="my-7 h-px bg-white/15" />
+
+                  <div className="space-y-5">
+                    <div className="flex items-start gap-3">
+                      <span className="text-xl">✈️</span>
+                      <div>
+                        <p className="font-semibold text-[#E9AD35]">
+                          Air freight
+                        </p>
+                        <p className="mt-1 text-xs leading-5 text-[#D6CDAF]">
+                          For shipments where speed is important.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3">
+                      <span className="text-xl">🚢</span>
+                      <div>
+                        <p className="font-semibold text-[#E9AD35]">
+                          Ocean freight
+                        </p>
+                        <p className="mt-1 text-xs leading-5 text-[#D6CDAF]">
+                          For larger shipments and cargo.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3">
+                      <span className="text-xl">🌍</span>
+                      <div>
+                        <p className="font-semibold text-[#E9AD35]">
+                          Cross-border shipping
+                        </p>
+                        <p className="mt-1 text-xs leading-5 text-[#D6CDAF]">
+                          Ship between different countries.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-5 rounded-2xl border border-[#173B38]/10 bg-white/60 p-5">
+                <h3 className="font-semibold text-[#173B38]">
+                  What happens next?
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-[#65736A]">
+                  Submit your details. Our team reviews the route,
+                  cargo and freight method, then provides a quote
+                  for your approval.
+                </p>
+              </div>
+            </aside>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
