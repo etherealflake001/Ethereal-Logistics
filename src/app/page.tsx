@@ -509,4 +509,102 @@ export default function Home() {
             </article>
           ))}
         </div>
-      </secti
+            </section>
+
+      {/* HOW IT WORKS */}
+      <section className="bg-[#F5F3EA] py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="max-w-2xl">
+            <p className="section-label">A simpler way to ship</p>
+            <h2 className="mt-3 text-4xl font-bold text-[#173B38] md:text-5xl">
+              From collection to destination.
+            </h2>
+            <p className="mt-4 text-dim">
+              A straightforward shipping experience, wherever your parcel needs to go.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {steps.map((step, index) => (
+              <article key={step.title} className="card-interactive rounded-2xl border border-[#173B38]/10 bg-white p-7">
+                <span className="text-sm font-bold text-[#D69A24]">
+                  0{index + 1}
+                </span>
+                <h3 className="mt-5 text-xl font-bold text-[#173B38]">
+                  {step.title}
+                </h3>
+                <p className="mt-3 leading-7 text-dim">{step.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* GLOBAL SHIPPING */}
+      <section className="bg-[#173B38] py-24 text-[#F5F3EA]">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-2">
+          <div>
+            <p className="section-label text-[#E9AD35]">Beyond borders</p>
+            <h2 className="mt-3 text-4xl font-bold md:text-5xl">
+              Your world is our destination.
+            </h2>
+            <p className="mt-5 max-w-xl leading-8 text-white/75">
+              From local deliveries to international shipping enquiries,
+              Ethereal Logistics is building a simpler way to move packages
+              across distances.
+            </p>
+            <Link href="/book" className="btn-amber mt-8 inline-flex">
+              Start a shipment
+            </Link>
+          </div>
+
+          <GlobalJourneyAnimation />
+        </div>
+      </section>
+
+      {/* GALLERY */}
+      <section className="bg-white py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <p className="section-label">The people behind every delivery</p>
+          <h2 className="mt-3 text-4xl font-bold text-[#173B38] md:text-5xl">
+            Every delivery matters.
+          </h2>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {gallery.map((item) => (
+              <article key={item.src} className="group overflow-hidden rounded-2xl">
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+                <p className="mt-3 font-semibold text-[#173B38]">{item.alt}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FINAL CALL TO ACTION */}
+      <section className="bg-[#E9AD35] py-20">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-6 md:flex-row md:items-center">
+          <div>
+            <p className="font-semibold text-[#173B38]">Ready when you are</p>
+            <h2 className="mt-2 text-4xl font-bold text-[#173B38] md:text-5xl">
+              Let's get it moving.
+            </h2>
+          </div>
+          <Link
+            href="/book"
+            className="inline-flex items-center gap-3 rounded-full bg-[#173B38] px-8 py-4 font-semibold text-white transition-transform hover:-translate-y-1"
+          >
+            Get a quote <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </section>
+    </main>
+  );
+}
