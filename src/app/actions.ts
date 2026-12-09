@@ -396,4 +396,140 @@ export async function assignRider(fd: FormData) {
   revalidatePath("/rider");
   revalidatePath("/dashboard");
       }
-                           
+     
+// REQUEST INTERNATIONAL SHIPPING QUOTE
+export async function requestInternationalQuote(
+  _: FormState,
+  fd: FormData
+): Promise<FormState> {
+  const values = {
+    originCountry: val(fd, "originCountry"),
+    originRegion: val(fd, "originRegion"),
+    originCity: val(fd, "originCity"),
+    originAddress: val(fd, "originAddress"),
+    originPostalCode: val(fd, "originPostalCode"),
+    destinationCountry: val(fd, "destinationCountry"),
+    destinationRegion: val(fd, "destinationRegion"),
+    destinationCity: val(fd, "destinationCity"),
+    destinationAddress: val(fd, "destinationAddress"),
+    destinationPostalCode: val(fd, "destinationPostalCode"),
+    transportMode: val(fd, "transportMode"),
+    weight: val(fd, "weight"),
+    length: val(fd, "length"),
+    width: val(fd, "width"),
+    height: val(fd, "height"),
+    cargoDescription: val(fd, "cargoDescription"),
+    customerNote: val(fd, "customerNote"),
+  };
+
+  const kg = Number(values.weight);
+  const length = values.length ? Number(values.length) : null;
+  const width = values.width ? Number(values.width) : null;
+  const height = values.height ? Number(values.height) : null;
+
+  if (
+    !values.originCountry ||
+    !values.originRegion ||
+    !values.originCity ||
+    !values.originAddress ||
+    !values.destinationCountry ||
+    !values.destinationRegion ||
+    !values.destinationCity ||
+    !values.destinationAddress
+  ) {
+    return {
+      error: "Complete all required origin and destination address fields.",
+      values,
+    };
+  }
+
+  if (
+    values.originCountry.toLowerCase() ===
+    values.destinationCountry.toLowerCase()
+  ) {
+    return {
+      error: "International shipping requires two different countries. Use domestic booking for shipments within one country.",
+      values,
+    };
+  }
+
+  if (!(kg > 0 && kg <= 30000)) {
+    return {
+      error: "Enter a package weight between 0.1 and 30,000 kg.",
+      values,
+    };
+  }
+
+  if (!["AIR", "OCEAN"].includes(values.transportMode)) {
+    return {
+      error: "Choose air freight or ocean freight.",
+      values,
+    };
+  }
+
+  if (!values.cargoDescription) {
+    return {
+      error: "Describe the contents of your shipment.",
+      values,
+    };
+  }
+
+  if (
+    [length, width, height].some(
+      (dimension) =>
+        dimension !== null &&
+        (!Number.isFinite(dimension) || dimension <= 0)
+    )
+  ) {
+    return {
+      error: "Package dimensions must be positive numbers.",
+      values,
+    };
+  }
+
+  const user = await getUser();
+
+  if (!user) {
+    redirect("/login?next=/book");
+  }
+
+  const reference =
+    "ETH-INT-" +
+    randomBytes(4).toString("hex").toUpperCase();
+
+  await db.internationalQuoteRequest.create({
+    data: {
+      reference,
+      userId: user.id,
+      originCountry: values.originCountry,
+      originCity: values.originCity,
+      originAddress: [
+        values.originAddress,
+        values.originRegion,
+        values.originPostalCode,
+      ].filter(Boolean).join(", "),
+      destinationCountry: values.destinationCountry,
+      destinationCity: values.destinationCity,
+      destinationAddress: [
+        values.destinationAddress,
+        values.destinationRegion,
+        values.destinationPostalCode,
+      ].filter(Boolean).join(", "),
+      transportMode: values.transportMode as "AIR" | "OCEAN",
+      weightKg: kg,
+      lengthCm: length,
+      widthCm: width,
+      heightCm: height,
+      cargoDescription: values.cargoDescription,
+      customerNote: values.customerNote || null,
+    },
+  });
+
+  revalidatePath("/staff");
+  revalidatePath("/dashboard");
+
+  return {
+    ok: `Your international quote request has been submitted. Reference: ${reference}`,
+  };
+  }
+
