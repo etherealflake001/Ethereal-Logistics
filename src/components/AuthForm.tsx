@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useActionState } from "react";
@@ -28,47 +29,80 @@ export default function AuthForm({ mode, next, error }: { mode: "login" | "regis
   const isLogin = mode === "login";
   const message = state?.error ?? (error ? GOOGLE_ERRORS[error] : undefined);
   const googleHref = `/api/auth/google${next ? `?next=${encodeURIComponent(next)}` : ""}`;
+
   return (
     <form action={action} className="mx-auto max-w-md space-y-4">
-      <h1 className="text-4xl font-bold">{isLogin ? "Log in" : "Create your account"}</h1>
+      <h1 className="text-4xl font-bold">
+        {isLogin ? "Log in" : "Create your account"}
+      </h1>
+
       <div>
         <a href={googleHref} className="btn-ghost w-full gap-3">
           <GoogleIcon />
           Continue with Google
         </a>
-        {!isLogin && <p className="mt-2 text-sm text-dim">Signing up with Google creates a customer account.</p>}
+        {!isLogin && (
+          <p className="mt-2 text-sm text-dim">
+            Signing up with Google creates a customer account.
+          </p>
+        )}
       </div>
+
       <div className="flex items-center gap-3 text-sm text-dim" aria-hidden="true">
         <span className="h-px flex-1 bg-line" />
         or use your email
         <span className="h-px flex-1 bg-line" />
       </div>
+
       {next && <input type="hidden" name="next" value={next} />}
+
       {!isLogin && (
         <div>
           <label htmlFor="name" className="label">Full name</label>
           <input id="name" name="name" required defaultValue={v?.name} autoComplete="name" className="field" />
         </div>
       )}
+
       <div>
         <label htmlFor="email" className="label">Email</label>
         <input id="email" name="email" type="email" required defaultValue={v?.email} autoComplete="email" className="field" />
       </div>
+
       <div>
         <label htmlFor="password" className="label">Password</label>
-        <input id="password" name="password" type="password" required minLength={isLogin ? undefined : 8}
-          autoComplete={isLogin ? "current-password" : "new-password"} className="field" />
+        <input
+          id="password"
+          name="password"
+          type="password"
+          required
+          minLength={isLogin ? undefined : 8}
+          autoComplete={isLogin ? "current-password" : "new-password"}
+          className="field"
+        />
       </div>
+
       {!isLogin && (
         <div>
-          <label htmlFor="code" className="label">Staff code <span className="text-dim">(staff only, leave empty if you are a customer)</span></label>
+          <label htmlFor="code" className="label">
+            Staff code <span className="text-dim">(staff only, leave empty if you are a customer)</span>
+          </label>
           <input id="code" name="code" autoComplete="off" className="field" />
         </div>
       )}
-      {message && <p role="alert" className="border border-brand px-3 py-2 text-sm text-white">{message}</p>}
+
+      {message && (
+        <p
+          role="alert"
+          className="rounded-lg border border-[#E9AD35]/40 bg-[#FCEED2] px-3 py-3 text-sm font-medium text-[#173B38]"
+        >
+          {message}
+        </p>
+      )}
+
       <button disabled={pending} className="btn w-full">
         {pending ? "Please wait" : isLogin ? "Log in" : "Create account"}
       </button>
+
       <p className="text-sm text-dim">
         {isLogin ? "New here? " : "Already have an account? "}
         <Link href={isLogin ? "/register" : "/login"} className="text-silver underline underline-offset-4">
