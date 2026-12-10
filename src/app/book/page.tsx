@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import {
   bookShipment,
   requestInternationalQuote,
@@ -11,7 +10,7 @@ import { SERVICES, naira } from "@/lib/pricing";
 const COUNTRY_CODES = `
 AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ
 BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ
-CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ
+CA CC CD CF CG CR CU CV CW CX CY CZ
 DE DJ DK DM DO DZ
 EC EE EG EH ER ES ET
 FI FJ FK FM FO FR
@@ -129,6 +128,14 @@ export default function BookPage() {
   const [tab, setTab] = useState<"domestic" | "international">(
     "domestic"
   );
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("type") === "international") {
+      setTab("international");
+    }
+  }, []);
 
   const [domesticState, domesticAction, domesticPending] =
     useActionState(bookShipment, undefined);
@@ -364,7 +371,7 @@ export default function BookPage() {
             </aside>
           </div>
         ) : (
-          /* INTERNATIONAL BOOKING */
+                /* INTERNATIONAL BOOKING */
           <div className="grid gap-10 animate-fade lg:grid-cols-[1fr_350px]">
             <section>
               <form
@@ -546,6 +553,8 @@ export default function BookPage() {
                         step="0.1"
                         placeholder="Optional"
                       />
+                    </div>
+
                     <div>
                       <label htmlFor="cargoDescription" className="label">
                         What are you shipping?
