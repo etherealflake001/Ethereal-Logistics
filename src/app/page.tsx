@@ -71,6 +71,69 @@ const gallery = [
   },
 ];
 
+function HeroTransportAnimation() {
+  return (
+    <div className="absolute bottom-5 left-5 right-5 z-10 rounded-2xl border border-white/20 bg-[#102D2B]/90 p-4 shadow-xl backdrop-blur-md sm:bottom-7 sm:left-7 sm:right-7">
+      <div className="flex items-center justify-between gap-3">
+        <div>
+          <p className="text-[10px] font-bold tracking-[0.2em] text-[#E9AD35]">
+            YOUR JOURNEY STARTS HERE
+          </p>
+          <p className="mt-1 text-sm font-semibold text-white">
+            Moving without limits.
+          </p>
+        </div>
+        <span className="rounded-full bg-[#E9AD35]/15 px-3 py-1 text-[10px] font-bold text-[#E9AD35]">
+          IN MOTION
+        </span>
+      </div>
+
+      <div className="relative mt-4 flex items-center justify-between">
+        <div className="absolute left-3 right-3 top-1/2 border-t border-dashed border-white/30" />
+        <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#173B38] text-xl">
+          🚚
+        </span>
+        <span className="hero-transport-plane relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#173B38] text-xl">
+          ✈️
+        </span>
+        <span className="hero-transport-ship relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#173B38] text-xl">
+          🚢
+        </span>
+        <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[#E9AD35]/50 bg-[#E9AD35] text-xl">
+          📍
+        </span>
+      </div>
+
+      <style>{`
+        .hero-transport-plane {
+          animation: hero-plane 4s ease-in-out infinite;
+        }
+
+        .hero-transport-ship {
+          animation: hero-ship 4s ease-in-out infinite;
+        }
+
+        @keyframes hero-plane {
+          0%, 100% { transform: translateY(0) rotate(0deg); }
+          50% { transform: translateY(-6px) rotate(-5deg); }
+        }
+
+        @keyframes hero-ship {
+          0%, 100% { transform: translateY(0) rotate(0deg); }
+          50% { transform: translateY(4px) rotate(3deg); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .hero-transport-plane,
+          .hero-transport-ship {
+            animation: none;
+          }
+        }
+      `}</style>
+    </div>
+  );
+}
+
 function GlobalJourneyAnimation() {
   return (
     <div className="relative mx-auto w-full max-w-xl overflow-hidden rounded-3xl border border-white/15 bg-white/5 p-5 md:p-8">
@@ -92,7 +155,6 @@ function GlobalJourneyAnimation() {
 
         <div className="journey-stage relative mt-8 h-64 overflow-hidden rounded-2xl bg-[#102D2B] md:h-72">
           <div className="absolute inset-x-0 bottom-0 h-20 bg-[#0B2422]" />
-
           <div className="absolute left-0 right-0 top-1/2 border-t border-dashed border-white/20" />
 
           <div className="absolute left-[8%] top-[18%] text-3xl">
@@ -209,7 +271,6 @@ function GlobalJourneyAnimation() {
 export default function HomePage() {
   return (
     <main className="overflow-hidden bg-[#F5F3EA]">
-
       {/* HERO */}
       <section className="relative bg-[#F5F3EA]">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
@@ -219,9 +280,9 @@ export default function HomePage() {
             </span>
 
             <h1 className="mt-7 text-5xl font-bold leading-[1.05] tracking-tight text-[#173B38] md:text-7xl">
-              Moving your world,
+              Your destination called.
               <span className="block text-[#D69A24]">
-                one delivery at a time.
+                We don't keep it waiting.
               </span>
             </h1>
 
@@ -233,16 +294,16 @@ export default function HomePage() {
             <div className="mt-9 flex flex-wrap gap-4">
               <Link
                 href="/book"
-                className="rounded-full bg-[#173B38] px-7 py-4 font-semibold text-white transition-all hover:-translate-y-1 hover:bg-[#24534E]"
+                className="rounded-full bg-[#173B38] px-7 py-4 font-semibold text-white shadow-lg shadow-[#173B38]/15 transition-all hover:-translate-y-1 hover:bg-[#24534E]"
               >
-                Get a quote →
+                Book a Shipment <span aria-hidden="true">→</span>
               </Link>
 
               <Link
                 href="/track"
-                className="rounded-full border border-[#173B38]/25 px-7 py-4 font-semibold text-[#173B38] transition-all hover:bg-[#173B38]/5"
+                className="rounded-full border border-[#173B38]/25 px-7 py-4 font-semibold text-[#173B38] transition-all hover:-translate-y-1 hover:bg-[#173B38]/5"
               >
-                Track shipment
+                Track Shipment
               </Link>
             </div>
 
@@ -274,6 +335,9 @@ export default function HomePage() {
                   className="object-cover"
                 />
               </div>
+
+              <HeroTransportAnimation />
+
               <div className="flex items-center justify-between gap-4 py-5">
                 <div>
                   <p className="font-bold text-white">Every journey matters.</p>
@@ -543,7 +607,6 @@ export default function HomePage() {
             {gallery.map((item) => (
               <article
                 key={item.src}
-                
                 className="group overflow-hidden rounded-2xl"
               >
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#F5F3EA]">
@@ -617,8 +680,6 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
-
     </main>
   );
 }
-
