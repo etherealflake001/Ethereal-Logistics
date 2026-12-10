@@ -12,6 +12,8 @@ export default async function Nav() {
   const mobileLinks =
     "block rounded-xl px-4 py-3 text-sm font-medium text-[#173B38] transition-colors hover:bg-[#E9AD35]/15";
 
+  const internationalLink = "/book?type=international";
+
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[#173B38]/95 shadow-[0_8px_30px_rgba(10,35,32,0.16)] backdrop-blur-xl">
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 lg:px-8">
@@ -53,6 +55,10 @@ export default async function Nav() {
 
           <Link href="/track" className={links}>
             Track shipment
+          </Link>
+
+          <Link href={internationalLink} className={links}>
+            International shipment
           </Link>
 
           {user ? (
@@ -152,6 +158,10 @@ export default async function Nav() {
                   Track shipment
                 </Link>
 
+                <Link href={internationalLink} className={mobileLinks}>
+                  🌍 International shipment
+                </Link>
+
                 {user ? (
                   <>
                     <Link href={homeFor(user.role)} className={mobileLinks}>
@@ -201,4 +211,4 @@ export default async function Nav() {
       <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#E9AD35] to-transparent opacity-70" />
     </header>
   );
-                  }
+        }
