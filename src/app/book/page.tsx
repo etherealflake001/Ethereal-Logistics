@@ -60,6 +60,7 @@ function Field({
   type = "text",
   min,
   step,
+  defaultValue,
 }: {
   label: string;
   name: string;
@@ -68,6 +69,7 @@ function Field({
   type?: string;
   min?: string;
   step?: string;
+  defaultValue?: string;
 }) {
   return (
     <div>
@@ -83,6 +85,7 @@ function Field({
         required={required}
         min={min}
         step={step}
+        defaultValue={defaultValue}
         className={fieldClass}
       />
     </div>
@@ -93,10 +96,12 @@ function CountryField({
   label,
   name,
   required = true,
+  defaultValue = "",
 }: {
   label: string;
   name: string;
   required?: boolean;
+  defaultValue?: string;
 }) {
   return (
     <div>
@@ -108,7 +113,7 @@ function CountryField({
         id={name}
         name={name}
         required={required}
-        defaultValue=""
+        defaultValue={defaultValue}
         className={fieldClass}
       >
         <option value="" disabled>
@@ -144,6 +149,7 @@ export default function BookPage() {
     useActionState(requestInternationalQuote, undefined);
 
   const v = domesticState?.values;
+  const iv = internationalState?.values;
 
   return (
     <div className="relative mx-auto max-w-6xl overflow-hidden">
@@ -232,6 +238,7 @@ export default function BookPage() {
                     <Field
                       label="Pickup address"
                       name="pickup"
+                      defaultValue={v?.pickup}
                       placeholder="Street, area, city"
                       required
                     />
@@ -241,6 +248,7 @@ export default function BookPage() {
                     <Field
                       label="Drop-off address"
                       name="dropoff"
+                      defaultValue={v?.dropoff}
                       placeholder="Street, area, city"
                       required
                     />
@@ -255,6 +263,7 @@ export default function BookPage() {
                       <Field
                         label="Package weight (kg)"
                         name="weight"
+                      defaultValue={v?.weight}
                         type="number"
                         min="0.1"
                         step="0.1"
@@ -281,6 +290,20 @@ export default function BookPage() {
                       </div>
                     </div>
                   </div>
+
+                  {domesticState?.quote && (
+                    <div role="status" className="rounded-2xl border border-[#E9AD35]/50 bg-[#E9AD35]/10 px-5 py-4 text-[#173B38] lg:hidden">
+                      <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#98701F]">
+                        Your delivery price
+                      </span>
+                      <p className="mt-1 font-display text-3xl font-bold">
+                        {naira(domesticState.quote.price)}
+                      </p>
+                      <p className="text-xs text-[#65736A]">
+                        About {domesticState.quote.km} km by road
+                      </p>
+                    </div>
+                  )}
 
                   {domesticState?.error && (
                     <div role="alert" className="rounded-2xl border border-red-300 bg-red-50 px-5 py-4 text-sm text-red-800">
@@ -395,17 +418,20 @@ export default function BookPage() {
                     <CountryField
                       label="Origin country"
                       name="originCountry"
+                      defaultValue={iv?.originCountry}
                     />
 
                     <div className="grid gap-5 sm:grid-cols-2">
                       <Field
                         label="State / Province / Region"
                         name="originRegion"
+                        defaultValue={iv?.originRegion}
                         placeholder="Optional"
                       />
                       <Field
                         label="City"
                         name="originCity"
+                        defaultValue={iv?.originCity}
                         placeholder="e.g. Lagos"
                         required
                       />
@@ -414,6 +440,7 @@ export default function BookPage() {
                     <Field
                       label="Street address"
                       name="originAddress"
+                        defaultValue={iv?.originAddress}
                       placeholder="House number, street, area"
                       required
                     />
@@ -421,6 +448,7 @@ export default function BookPage() {
                     <Field
                       label="Postal / ZIP code"
                       name="originPostalCode"
+                        defaultValue={iv?.originPostalCode}
                       placeholder="Optional"
                     />
                   </div>
@@ -451,17 +479,20 @@ export default function BookPage() {
                     <CountryField
                       label="Destination country"
                       name="destinationCountry"
+                      defaultValue={iv?.destinationCountry}
                     />
 
                     <div className="grid gap-5 sm:grid-cols-2">
                       <Field
                         label="State / Province / Region"
                         name="destinationRegion"
+                        defaultValue={iv?.destinationRegion}
                         placeholder="Optional"
                       />
                       <Field
                         label="City"
                         name="destinationCity"
+                        defaultValue={iv?.destinationCity}
                         placeholder="e.g. London"
                         required
                       />
@@ -470,6 +501,7 @@ export default function BookPage() {
                     <Field
                       label="Street address"
                       name="destinationAddress"
+                        defaultValue={iv?.destinationAddress}
                       placeholder="House number, street, area"
                       required
                     />
@@ -477,6 +509,7 @@ export default function BookPage() {
                     <Field
                       label="Postal / ZIP code"
                       name="destinationPostalCode"
+                        defaultValue={iv?.destinationPostalCode}
                       placeholder="Optional"
                     />
                   </div>
@@ -504,7 +537,7 @@ export default function BookPage() {
                         id="transportMode"
                         name="transportMode"
                         required
-                        defaultValue=""
+                        defaultValue={iv?.transportMode ?? ""}
                         className={fieldClass}
                       >
                         <option value="" disabled>
@@ -523,6 +556,7 @@ export default function BookPage() {
                       <Field
                         label="Weight (kg)"
                         name="weight"
+                        defaultValue={iv?.weight}
                         type="number"
                         min="0.1"
                         step="0.1"
@@ -532,6 +566,7 @@ export default function BookPage() {
                       <Field
                         label="Length (cm)"
                         name="length"
+                        defaultValue={iv?.length}
                         type="number"
                         min="0.1"
                         step="0.1"
@@ -540,6 +575,7 @@ export default function BookPage() {
                       <Field
                         label="Width (cm)"
                         name="width"
+                        defaultValue={iv?.width}
                         type="number"
                         min="0.1"
                         step="0.1"
@@ -548,6 +584,7 @@ export default function BookPage() {
                       <Field
                         label="Height (cm)"
                         name="height"
+                        defaultValue={iv?.height}
                         type="number"
                         min="0.1"
                         step="0.1"
@@ -562,6 +599,7 @@ export default function BookPage() {
                       <textarea
                         id="cargoDescription"
                         name="cargoDescription"
+                        defaultValue={iv?.cargoDescription}
                         required
                         rows={4}
                         placeholder="Describe the items, quantity and packaging..."
@@ -576,6 +614,7 @@ export default function BookPage() {
                       <textarea
                         id="customerNote"
                         name="customerNote"
+                        defaultValue={iv?.customerNote}
                         rows={3}
                         placeholder="Anything else our shipping team should know? (Optional)"
                         className={fieldClass}
