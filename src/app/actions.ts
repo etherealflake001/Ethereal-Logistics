@@ -23,6 +23,7 @@ import {
 } from "@/lib/pricing";
 import { routeInfo } from "@/lib/distance";
 import { STEPS } from "@/lib/status";
+import { sendEmail, welcomeEmail } from "@/lib/email";
 
 type FormState =
   | {
@@ -89,6 +90,12 @@ export async function register(
       passwordHash: await hash(password, 10),
       role: code ? "STAFF" : "CUSTOMER",
     },
+  });
+
+  await sendEmail({
+    to: user.email,
+    subject: "Welcome to Ethereal Logistics!",
+    html: welcomeEmail(user.name),
   });
 
   await createSession(user.id);
@@ -553,5 +560,5 @@ export async function requestInternationalQuote(
   return {
     ok: `Your international quote request has been submitted. Reference: ${reference}`,
   };
-  }
-    
+        }
+          
