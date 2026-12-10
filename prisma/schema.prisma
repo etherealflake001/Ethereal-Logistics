@@ -42,15 +42,15 @@ enum InternationalQuoteStatus {
 }
 
 model User {
-  id                        String                     @id @default(cuid())
-  name                      String
-  email                     String                     @unique
-  passwordHash              String?
-  googleId                  String?
-  role                      Role                       @default(CUSTOMER)
-  createdAt                 DateTime                   @default(now())
-  shipments                 Shipment[]                 @relation("CustomerShipments")
-  riderJobs                 Shipment[]                 @relation("RiderJobs")
+  id                         String                     @id @default(cuid())
+  name                       String
+  email                      String                     @unique
+  passwordHash               String?
+  googleId                   String?
+  role                       Role                       @default(CUSTOMER)
+  createdAt                  DateTime                   @default(now())
+  shipments                  Shipment[]                 @relation("CustomerShipments")
+  riderJobs                  Shipment[]                 @relation("RiderJobs")
   internationalQuoteRequests InternationalQuoteRequest[]
 }
 
@@ -91,35 +91,39 @@ model Payment {
 }
 
 model InternationalQuoteRequest {
-  id                  String                     @id @default(cuid())
-  reference           String                     @unique
-  userId              String
-  user                User                       @relation(fields: [userId], references: [id])
+  id                    String                    @id @default(cuid())
+  reference             String                    @unique
+  userId                String
+  user                  User                      @relation(fields: [userId], references: [id])
 
-  originCountry       String
-  originCity          String
-  originAddress       String
+  originCountry         String
+  originCity            String
+  originAddress         String
 
-  destinationCountry  String
-  destinationCity     String
-  destinationAddress  String
+  destinationCountry    String
+  destinationCity       String
+  destinationAddress    String
 
-  transportMode       InternationalTransportMode
-  weightKg            Float
-  lengthCm            Float?
-  widthCm             Float?
-  heightCm            Float?
+  transportMode         InternationalTransportMode
+  weightKg              Float
+  lengthCm              Float?
+  widthCm               Float?
+  heightCm              Float?
 
-  cargoDescription    String
-  customerNote        String?
+  cargoDescription      String
+  customerNote          String?
 
-  status              InternationalQuoteStatus  @default(PENDING)
-  quotedAmount        Int?
-  quotedCurrency      String?
-  staffNote           String?
+  status                InternationalQuoteStatus  @default(PENDING)
+  quotedAmount          Int?
+  quotedCurrency        String?
+  estimatedTransitDays  Int?
+  quoteTerms            String?
+  quoteExpiresAt        DateTime?
+  quotedAt              DateTime?
+  staffNote             String?
 
-  createdAt           DateTime                   @default(now())
-  updatedAt           DateTime                   @updatedAt
+  createdAt             DateTime                  @default(now())
+  updatedAt             DateTime                  @updatedAt
 
   @@index([userId])
   @@index([status])
