@@ -6,7 +6,7 @@ import { company } from "@/lib/company";
 
 const services = [
   ["Same day", "For pickups and drop-offs within about 40 km, around Enugu and nearby towns.", "/book"],
-  ["Across Nigeria", "Parcels for other states travel by road. Choose standard or express.", "/book"],
+  ["Across Nigeria", "Send from any state to any state by road. Choose standard or express.", "/book"],
   ["International", "Send us the details for air or ocean freight and ask for a quote.", "/book?type=international"],
 ];
 
@@ -23,7 +23,7 @@ export default function Home() {
         <div className="wrap grid items-center gap-10 py-14 md:grid-cols-2 md:py-20">
           <div className="rise">
             <h1 className="text-5xl font-bold sm:text-7xl">Your parcel has places to be.</h1>
-            <p className="mt-5 max-w-md text-lg text-[#C5D2E0]">Same-day riders around Enugu and road delivery across Nigeria.</p>
+            <p className="mt-5 max-w-md text-lg text-[#C5D2E0]">Send from anywhere, to anywhere. Across Nigeria or overseas, from our base in Enugu.</p>
             <HeroTrack />
             <Link href="/book" className="btn mt-4">Get a price</Link>
           </div>

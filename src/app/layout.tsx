@@ -12,7 +12,7 @@ const sans = Inter({ subsets: ["latin"], variable: "--f-sans" });
 
 export const metadata: Metadata = {
   title: company.name,
-  description: "Parcel delivery from Enugu across Nigeria, with a tracking ID for every shipment.",
+  description: "Parcel delivery across Nigeria and overseas, with a tracking ID for every shipment. Based in Enugu.",
   icons: { icon: "/icon.svg", apple: "/icon-192.png" },
 };
 
