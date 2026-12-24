@@ -1,26 +1,54 @@
-import { randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { googleAuthUrl, googleConfigured, OAUTH_COOKIE, safeNext } from "@/lib/google";
+import { db } from "@/lib/db";
+import { sendEmail, welcomeEmail } from "@/lib/email";
+import { googleProfile, OAUTH_COOKIE, safeNext } from "@/lib/google";
+import { createSession, homeFor } from "@/lib/session";
 
-// Step 1: send the visitor to Google.
+// Step 2: Google sends the visitor back here with a code.
 export async function GET(req: Request) {
-  if (!googleConfigured()) redirect("/login?error=google-not-set-up");
+  const query = new URL(req.url).searchParams;
+  const jar = await cookies();
+  const raw = jar.get(OAUTH_COOKIE)?.value;
+  jar.delete(OAUTH_COOKIE);
 
-  const state = randomBytes(16).toString("hex");
-  const next = safeNext(new URL(req.url).searchParams.get("next"));
+  if (query.get("error")) redirect("/login?error=google-cancelled");
 
-  (await cookies()).set(
-    OAUTH_COOKIE,
-    Buffer.from(JSON.stringify({ state, next })).toString("base64url"),
-    {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      path: "/",
-      maxAge: 60 * 10,
-    }
-  );
+  let saved: { state?: string; next?: string } = {};
+  try {
+    saved = JSON.parse(Buffer.from(raw ?? "", "base64url").toString());
+  } catch {}
 
-  redirect(googleAuthUrl(req, state));
-                        }
+  const code = query.get("code");
+  if (!code || !saved.state || saved.state !== query.get("state")) redirect("/login?error=google-failed");
+
+  let profile: Awaited<ReturnType<typeof googleProfile>>;
+  try {
+    profile = await googleProfile(req, code);
+  } catch (e) {
+    console.error("Google sign-in failed:", e);
+    redirect("/login?error=google-failed");
+  }
+
+  if (!profile.email || !profile.verified) redirect("/login?error=google-unverified");
+
+  let user =
+    (await db.user.findFirst({ where: { googleId: profile.sub } })) ??
+    (await db.user.findUnique({ where: { email: profile.email } }));
+
+  if (!user) {
+    user = await db.user.create({
+      data: {
+        name: profile.name || profile.email.split("@")[0],
+        email: profile.email,
+        googleId: profile.sub,
+      },
+    });
+    await sendEmail({ to: user.email, subject: "Welcome to Ethereal Logistics!", html: welcomeEmail(user.name) });
+  } else if (!user.googleId) {
+    user = await db.user.update({ where: { id: user.id }, data: { googleId: profile.sub } });
+  }
+
+  await createSession(user.id);
+  redirect(safeNext(saved.next) || homeFor(user.role));
+}
