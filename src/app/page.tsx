@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import DeliveryStory from "@/components/DeliveryStory";
+import HeroTrack from "@/components/HeroTrack";
 import { company } from "@/lib/company";
 
 const services = [
@@ -17,30 +19,26 @@ const steps = [
 export default function Home() {
   return (
     <div className="-my-10">
-      <section className="bleed bg-[#0E0F11] text-white">
+      <section className="bleed overflow-hidden bg-[radial-gradient(90%_80%_at_85%_10%,#1D4468,#0A1B2E_65%)] text-white">
         <div className="wrap grid items-center gap-10 py-14 md:grid-cols-2 md:py-20">
           <div className="rise">
-            <h1 className="text-4xl font-extrabold sm:text-6xl">Send it from Enugu. Follow it to the door.</h1>
-            <p className="mt-5 max-w-md text-lg text-[#C9CDD2]">Same-day riders around Enugu and road delivery to other states.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/book" className="btn">Get a price</Link>
-              <Link href="/track" className="btn-ghost">Track a parcel</Link>
-            </div>
+            <h1 className="text-5xl font-bold sm:text-7xl">Your parcel has places to be.</h1>
+            <p className="mt-5 max-w-md text-lg text-[#C5D2E0]">Same-day riders around Enugu and road delivery across Nigeria.</p>
+            <HeroTrack />
+            <Link href="/book" className="btn mt-4">Get a price</Link>
           </div>
-          <Image src="/images/rider-scooter.jpg" alt="Delivery riders in traffic with a red parcel box" width={738} height={399} priority className="rise w-full rounded-md" />
+          <DeliveryStory />
         </div>
-        <div className="wrap pb-6" aria-hidden="true"><div className="road"><i /></div></div>
       </section>
 
       <section id="services" className="py-16">
         <h2 className="text-3xl font-bold sm:text-4xl">Where is it going?</h2>
-        <ul className="mt-8 border-t border-[#0E0F11]">
-          {services.map(([name, text, href]) => (
-            <li key={name} className="border-b border-line">
-              <Link href={href} className="grid gap-2 py-6 transition-[padding,background-color] hover:bg-mist hover:px-4 md:grid-cols-[1fr_2fr_auto] md:items-center">
-                <h3 className="text-2xl font-bold">{name}</h3>
-                <p className="text-dim">{text}</p>
-                <span className="font-semibold text-signal">{name === "International" ? "Ask for a quote" : "Get a price"}</span>
+        <ul className="mt-8 grid gap-4 md:grid-cols-6">
+          {services.map(([name, text, href], i) => (
+            <li key={name} className={i === 0 ? "md:col-span-3" : i === 1 ? "md:col-span-3" : "md:col-span-6"}>
+              <Link href={href} className="tile flex h-full min-h-44 flex-col justify-between gap-6 p-7">
+                <h3 className="text-3xl font-bold">{name}</h3>
+                <p className="opacity-80">{text}</p>
               </Link>
             </li>
           ))}
@@ -48,7 +46,7 @@ export default function Home() {
       </section>
 
       <section className="grid gap-10 pb-16 md:grid-cols-2">
-        <Image src="/images/rider-parking.jpg" alt="A rider setting off with a delivery box" width={547} height={365} className="w-full self-start rounded-md" />
+        <Image src="/images/rider-parking.jpg" alt="A rider setting off with a delivery box" width={547} height={365} className="w-full self-start rounded-[28px]" />
         <div>
           <h2 className="text-3xl font-bold sm:text-4xl">How a delivery works</h2>
           <ol className="mt-6 border-l-2 border-signal">

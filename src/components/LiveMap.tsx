@@ -9,8 +9,8 @@ type Leaflet = typeof import("leaflet");
 type Pt = { lat: number; lon: number } | null;
 type LL = [number, number];
 
-const OLIVE = "#0E0F11";
-const GOLD = "#C8102E";
+const OLIVE = "#0A1B2E";
+const GOLD = "#FF6B2C";
 const GLIDE_MS = 1600; // how long the parcel takes to slide to each new position
 const MAX_TRAIL = 200;
 
@@ -211,11 +211,11 @@ export default function LiveMap({ trackingId, initial }: { trackingId: string; i
 
   return (
     <div>
-      <div className="relative overflow-hidden rounded-md border border-[#0E0F11]/10 bg-[#E9E6D8]">
+      <div className="relative overflow-hidden rounded-md border border-[#0A1B2E]/10 bg-[#E9E6D8]">
         <div ref={box} className="h-80 w-full sm:h-[26rem]" />
 
         {data.live && !data.rider && (
-          <div className="pointer-events-none absolute left-3 top-3 z-[1000] flex items-center gap-2 rounded-full bg-[#0E0F11] px-4 py-2 text-xs font-semibold text-[#F4F5F6] shadow-lg">
+          <div className="pointer-events-none absolute left-3 top-3 z-[1000] flex items-center gap-2 rounded-full bg-[#0A1B2E] px-4 py-2 text-xs font-semibold text-[#F5F5F7] shadow-lg">
             Waiting for the rider's location
           </div>
         )}
@@ -226,15 +226,15 @@ export default function LiveMap({ trackingId, initial }: { trackingId: string; i
       ) : (
         <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#565C66]">
           <li className="flex items-center gap-2">
-            <span className="h-3.5 w-3.5 rounded-full border-[3px] border-[#0E0F11] bg-[#C8102E]" />
+            <span className="h-3.5 w-3.5 rounded-full border-[3px] border-[#0A1B2E] bg-[#FF6B2C]" />
             Your parcel, updating every few seconds
           </li>
           <li className="flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full bg-[#0E0F11]" />
+            <span className="h-3 w-3 rounded-full bg-[#0A1B2E]" />
             Pickup
           </li>
           <li className="flex items-center gap-2">
-            <span className="h-3.5 w-3.5 rounded-full border-[3px] border-[#C8102E] bg-white" />
+            <span className="h-3.5 w-3.5 rounded-full border-[3px] border-[#FF6B2C] bg-white" />
             Drop-off
           </li>
         </ul>

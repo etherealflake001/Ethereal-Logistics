@@ -22,8 +22,8 @@ export default async function PayPage({ params }: { params: Promise<{ trackingId
   ];
 
   return (
-    <div className="mx-auto max-w-lg rounded-md border border-[#D9DCE0] bg-[#F4F5F6] p-6 text-[#0E0F11] shadow-sm sm:p-8">
-      <h1 className="text-4xl font-bold text-[#0E0F11]">
+    <div className="mx-auto max-w-lg rounded-md border border-[#D9DCE0] bg-[#F5F5F7] p-6 text-[#0A1B2E] shadow-sm sm:p-8">
+      <h1 className="text-4xl font-bold text-[#0A1B2E]">
         Confirm and pay
       </h1>
 
@@ -34,13 +34,13 @@ export default async function PayPage({ params }: { params: Promise<{ trackingId
             className="flex justify-between gap-6 border-b border-[#D9DCE0] py-3"
           >
             <dt className="text-[#565C66]">{k}</dt>
-            <dd className="text-right font-medium text-[#0E0F11]">{v}</dd>
+            <dd className="text-right font-medium text-[#0A1B2E]">{v}</dd>
           </div>
         ))}
 
         <div className="flex justify-between border-b border-[#D9DCE0] py-4">
-          <dt className="font-semibold text-[#0E0F11]">Total</dt>
-          <dd className="font-display text-3xl font-bold text-[#C8102E]">
+          <dt className="font-semibold text-[#0A1B2E]">Total</dt>
+          <dd className="font-display text-3xl font-bold text-[#FF6B2C]">
             {naira(s.price)}
           </dd>
         </div>

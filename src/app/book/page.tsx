@@ -47,10 +47,10 @@ const COUNTRIES = COUNTRY_CODES
   .sort((a, b) => a.name.localeCompare(b.name));
 
 const fieldClass =
-  "field !rounded-xl !border-[#0E0F11]/15 !bg-[#F4F5F6]/70 !py-4 !text-[#2A2D33] transition-all duration-300 focus:!border-[#C8102E] focus:!bg-white";
+  "field !rounded-xl !border-[#0A1B2E]/15 !bg-[#F5F5F7]/70 !py-4 !text-[#17314D] transition-all duration-300 focus:!border-[#FF6B2C] focus:!bg-white";
 
 const cardClass =
-  "rounded-md border border-[#0E0F11]/10 bg-white/75 p-5 transition-all duration-300 sm:p-7";
+  "rounded-md border border-[#0A1B2E]/10 bg-white/75 p-5 transition-all duration-300 sm:p-7";
 
 function Field({
   label,
@@ -156,13 +156,13 @@ export default function BookPage() {
 
       <div className="relative">
         <header className="mb-8 animate-fade">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#C8102E]/40 bg-[#C8102E]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#A50D26]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#FF6B2C]/40 bg-[#FF6B2C]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#FF854F]">
             Ethereal shipping
           </span>
 
-          <h1 className="mt-5 font-display text-5xl font-bold tracking-tight text-[#0E0F11] sm:text-6xl">
+          <h1 className="mt-5 font-display text-5xl font-bold tracking-tight text-[#0A1B2E] sm:text-6xl">
             Wherever it goes,
-            <span className="block text-[#C8102E]">
+            <span className="block text-[#FF6B2C]">
               we'll get it there.
             </span>
           </h1>
@@ -174,14 +174,14 @@ export default function BookPage() {
         </header>
 
         {/* SHIPPING TYPE SELECTOR */}
-        <div className="mb-8 grid grid-cols-2 gap-3 rounded-md border border-[#0E0F11]/10 bg-white/70 p-2 shadow-sm">
+        <div className="mb-8 grid grid-cols-2 gap-3 rounded-md border border-[#0A1B2E]/10 bg-white/70 p-2 shadow-sm">
           <button
             type="button"
             onClick={() => setTab("domestic")}
             className={`rounded-md px-4 py-5 text-left transition-all duration-300 ${
               tab === "domestic"
-                ? "bg-[#0E0F11] text-[#F4F5F6] shadow-lg"
-                : "text-[#0E0F11] hover:bg-[#F4F5F6]"
+                ? "bg-[#0A1B2E] text-[#F5F5F7] shadow-lg"
+                : "text-[#0A1B2E] hover:bg-[#F5F5F7]"
             }`}
           >
             <span className="text-2xl">🇳🇬</span>
@@ -200,8 +200,8 @@ export default function BookPage() {
             onClick={() => setTab("international")}
             className={`rounded-md px-4 py-5 text-left transition-all duration-300 ${
               tab === "international"
-                ? "bg-[#0E0F11] text-[#F4F5F6] shadow-lg"
-                : "text-[#0E0F11] hover:bg-[#F4F5F6]"
+                ? "bg-[#0A1B2E] text-[#F5F5F7] shadow-lg"
+                : "text-[#0A1B2E] hover:bg-[#F5F5F7]"
             }`}
           >
             <span className="text-2xl">🌍</span>
@@ -222,7 +222,7 @@ export default function BookPage() {
             <section>
               <div className={cardClass}>
                 <div className="mb-6">
-                  <h2 className="font-display text-2xl font-bold text-[#0E0F11]">
+                  <h2 className="font-display text-2xl font-bold text-[#0A1B2E]">
                     Delivery route
                   </h2>
                   <p className="mt-1 text-xs text-[#565C66]">
@@ -240,7 +240,7 @@ export default function BookPage() {
                       required
                     />
 
-                    <div className="ml-3 h-7 border-l-2 border-dashed border-[#C8102E]" />
+                    <div className="ml-3 h-7 border-l-2 border-dashed border-[#FF6B2C]" />
 
                     <Field
                       label="Drop-off address"
@@ -251,8 +251,8 @@ export default function BookPage() {
                     />
                   </div>
 
-                  <div className="border-t border-[#0E0F11]/10 pt-6">
-                    <h3 className="mb-5 font-display text-xl font-bold text-[#0E0F11]">
+                  <div className="border-t border-[#0A1B2E]/10 pt-6">
+                    <h3 className="mb-5 font-display text-xl font-bold text-[#0A1B2E]">
                       Shipment details
                     </h3>
 
@@ -289,8 +289,8 @@ export default function BookPage() {
                   </div>
 
                   {domesticState?.quote && (
-                    <div role="status" className="rounded-md border border-[#C8102E]/50 bg-[#C8102E]/10 px-5 py-4 text-[#0E0F11] lg:hidden">
-                      <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A50D26]">
+                    <div role="status" className="rounded-md border border-[#FF6B2C]/50 bg-[#FF6B2C]/10 px-5 py-4 text-[#0A1B2E] lg:hidden">
+                      <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#FF854F]">
                         Your delivery price
                       </span>
                       <p className="mt-1 font-display text-3xl font-bold">
@@ -313,7 +313,7 @@ export default function BookPage() {
                       name="intent"
                       value="quote"
                       disabled={domesticPending}
-                      className="flex-1 rounded-full border border-[#0E0F11]/20 bg-white px-7 py-4 font-semibold text-[#0E0F11] transition-all hover:border-[#C8102E] hover:bg-[#F4F5F6] disabled:opacity-50"
+                      className="flex-1 rounded-full border border-[#0A1B2E]/20 bg-white px-7 py-4 font-semibold text-[#0A1B2E] transition-all hover:border-[#FF6B2C] hover:bg-[#F5F5F7] disabled:opacity-50"
                     >
                       {domesticPending ? "Please wait..." : "Calculate my price"}
                     </button>
@@ -322,7 +322,7 @@ export default function BookPage() {
                       name="intent"
                       value="book"
                       disabled={domesticPending}
-                      className="flex-1 rounded-full bg-[#0E0F11] px-7 py-4 font-semibold text-[#F4F5F6] shadow-lg transition-all hover:bg-[#2A2D33] disabled:opacity-50"
+                      className="flex-1 rounded-full bg-[#0A1B2E] px-7 py-4 font-semibold text-[#F5F5F7] shadow-lg transition-all hover:bg-[#17314D] disabled:opacity-50"
                     >
                       {domesticPending ? "Processing..." : "Book and pay"}
                     </button>
@@ -337,8 +337,8 @@ export default function BookPage() {
             </section>
 
             <aside className="h-fit lg:sticky lg:top-28">
-              <div className="rounded-md bg-[#0E0F11] p-7 text-[#F4F5F6]">
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C9CDD2]">
+              <div className="rounded-md bg-[#0A1B2E] p-7 text-[#F5F5F7]">
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5D2E0]">
                   Price summary
                 </span>
 
@@ -348,19 +348,19 @@ export default function BookPage() {
 
                 {domesticState?.quote ? (
                   <>
-                    <p className="mt-5 font-display text-5xl font-bold text-[#C8102E]">
+                    <p className="mt-5 font-display text-5xl font-bold text-[#FF6B2C]">
                       {naira(domesticState.quote.price)}
                     </p>
                     <div className="my-7 h-px bg-white/15" />
                     <div className="flex justify-between gap-4 text-sm">
-                      <span className="text-[#C9CDD2]">
+                      <span className="text-[#C5D2E0]">
                         Estimated road distance
                       </span>
                       <span className="font-semibold">
                         {domesticState.quote.km} km
                       </span>
                     </div>
-                    <p className="mt-6 text-xs leading-6 text-[#C9CDD2]">
+                    <p className="mt-6 text-xs leading-6 text-[#C5D2E0]">
                       Continue with Book and pay to complete your
                       shipment booking.
                     </p>
@@ -371,7 +371,7 @@ export default function BookPage() {
                       ₦ -- --
                     </p>
                     <div className="my-5 h-px bg-white/15" />
-                    <p className="text-sm leading-7 text-[#C9CDD2]">
+                    <p className="text-sm leading-7 text-[#C5D2E0]">
                       Your estimated delivery price will appear here
                       after you calculate your route.
                     </p>
@@ -379,8 +379,8 @@ export default function BookPage() {
                 )}
               </div>
 
-              <div className="mt-5 rounded-md border border-[#0E0F11]/10 bg-white/60 p-5">
-                <h3 className="font-semibold text-[#0E0F11]">
+              <div className="mt-5 rounded-md border border-[#0A1B2E]/10 bg-white/60 p-5">
+                <h3 className="font-semibold text-[#0A1B2E]">
                   Your delivery, handled with care.
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-[#565C66]">
@@ -400,10 +400,10 @@ export default function BookPage() {
               >
                 <div className={cardClass}>
                   <div className="mb-6">
-                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C8102E]">
+                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#FF6B2C]">
                       Step 01
                     </span>
-                    <h2 className="mt-2 font-display text-2xl font-bold text-[#0E0F11]">
+                    <h2 className="mt-2 font-display text-2xl font-bold text-[#0A1B2E]">
                       Where is it coming from?
                     </h2>
                     <p className="mt-1 text-xs text-[#565C66]">
@@ -452,7 +452,7 @@ export default function BookPage() {
                 </div>
 
                 <div className="flex justify-center">
-                  <div className="flex items-center gap-3 rounded-full border border-[#C8102E]/40 bg-[#C8102E]/10 px-5 py-3 text-sm font-semibold text-[#A50D26]">
+                  <div className="flex items-center gap-3 rounded-full border border-[#FF6B2C]/40 bg-[#FF6B2C]/10 px-5 py-3 text-sm font-semibold text-[#FF854F]">
                     <span>✈️</span>
                     International journey
                     <span>🌍</span>
@@ -461,10 +461,10 @@ export default function BookPage() {
 
                 <div className={cardClass}>
                   <div className="mb-6">
-                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C8102E]">
+                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#FF6B2C]">
                       Step 02
                     </span>
-                    <h2 className="mt-2 font-display text-2xl font-bold text-[#0E0F11]">
+                    <h2 className="mt-2 font-display text-2xl font-bold text-[#0A1B2E]">
                       Where is it going?
                     </h2>
                     <p className="mt-1 text-xs text-[#565C66]">
@@ -514,10 +514,10 @@ export default function BookPage() {
 
                 <div className={cardClass}>
                   <div className="mb-6">
-                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C8102E]">
+                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#FF6B2C]">
                       Step 03
                     </span>
-                    <h2 className="mt-2 font-display text-2xl font-bold text-[#0E0F11]">
+                    <h2 className="mt-2 font-display text-2xl font-bold text-[#0A1B2E]">
                       Tell us about your shipment
                     </h2>
                     <p className="mt-1 text-xs text-[#565C66]">
@@ -646,7 +646,7 @@ export default function BookPage() {
                 <button
                   type="submit"
                   disabled={internationalPending}
-                  className="w-full rounded-full bg-[#0E0F11] px-7 py-5 font-semibold text-[#F4F5F6] shadow-lg transition-all duration-300 hover:bg-[#2A2D33] hover:shadow-xl disabled:opacity-50"
+                  className="w-full rounded-full bg-[#0A1B2E] px-7 py-5 font-semibold text-[#F5F5F7] shadow-lg transition-all duration-300 hover:bg-[#17314D] hover:shadow-xl disabled:opacity-50"
                 >
                   {internationalPending
                     ? "Submitting your request..."
@@ -662,28 +662,28 @@ export default function BookPage() {
             </section>
 
             <aside className="h-fit lg:sticky lg:top-28">
-              <div className="relative overflow-hidden rounded-md bg-[#0E0F11] p-7 text-[#F4F5F6]">
-                <div className="pointer-events-none absolute -bottom-16 -left-12 h-48 w-48 rounded-full bg-[#C8102E]/10 blur-2xl" />
+              <div className="relative overflow-hidden rounded-md bg-[#0A1B2E] p-7 text-[#F5F5F7]">
+                <div className="pointer-events-none absolute -bottom-16 -left-12 h-48 w-48 rounded-full bg-[#FF6B2C]/10 blur-2xl" />
 
                 <div className="relative">
-                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C9CDD2]">
+                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5D2E0]">
                     Worldwide delivery
                   </span>
 
                   <div className="my-8 flex items-center justify-center gap-5 text-5xl">
                     <span className="">📦</span>
-                    <span className="text-3xl text-[#C8102E]">✈️</span>
+                    <span className="text-3xl text-[#FF6B2C]">✈️</span>
                     <span className="">🌍</span>
                   </div>
 
                   <h2 className="font-display text-3xl font-bold">
                     Your shipment,
-                    <span className="block text-[#C8102E]">
+                    <span className="block text-[#FF6B2C]">
                       beyond borders.
                     </span>
                   </h2>
 
-                  <p className="mt-4 text-sm leading-7 text-[#C9CDD2]">
+                  <p className="mt-4 text-sm leading-7 text-[#C5D2E0]">
                     From local collection to international
                     destinations, we'll help coordinate your shipment.
                   </p>
@@ -694,10 +694,10 @@ export default function BookPage() {
                     <div className="flex items-start gap-3">
                       <span className="text-xl">✈️</span>
                       <div>
-                        <p className="font-semibold text-[#C8102E]">
+                        <p className="font-semibold text-[#FF6B2C]">
                           Air freight
                         </p>
-                        <p className="mt-1 text-xs leading-5 text-[#C9CDD2]">
+                        <p className="mt-1 text-xs leading-5 text-[#C5D2E0]">
                           For shipments where speed is important.
                         </p>
                       </div>
@@ -706,10 +706,10 @@ export default function BookPage() {
                     <div className="flex items-start gap-3">
                       <span className="text-xl">🚢</span>
                       <div>
-                        <p className="font-semibold text-[#C8102E]">
+                        <p className="font-semibold text-[#FF6B2C]">
                           Ocean freight
                         </p>
-                        <p className="mt-1 text-xs leading-5 text-[#C9CDD2]">
+                        <p className="mt-1 text-xs leading-5 text-[#C5D2E0]">
                           For larger shipments and cargo.
                         </p>
                       </div>
@@ -718,10 +718,10 @@ export default function BookPage() {
                     <div className="flex items-start gap-3">
                       <span className="text-xl">🌍</span>
                       <div>
-                        <p className="font-semibold text-[#C8102E]">
+                        <p className="font-semibold text-[#FF6B2C]">
                           Cross-border shipping
                         </p>
-                        <p className="mt-1 text-xs leading-5 text-[#C9CDD2]">
+                        <p className="mt-1 text-xs leading-5 text-[#C5D2E0]">
                           Ship between different countries.
                         </p>
                       </div>
@@ -730,8 +730,8 @@ export default function BookPage() {
                 </div>
               </div>
 
-              <div className="mt-5 rounded-md border border-[#0E0F11]/10 bg-white/60 p-5">
-                <h3 className="font-semibold text-[#0E0F11]">
+              <div className="mt-5 rounded-md border border-[#0A1B2E]/10 bg-white/60 p-5">
+                <h3 className="font-semibold text-[#0A1B2E]">
                   What happens next?
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-[#565C66]">
