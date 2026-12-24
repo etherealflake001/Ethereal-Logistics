@@ -20,14 +20,16 @@ export async function GET(req: Request) {
   } catch {}
 
   const code = query.get("code");
-  if (!code || !saved.state || saved.state !== query.get("state")) redirect("/login?error=google-failed");
+  if (!code || !saved.state || saved.state !== query.get("state"))
+    redirect(`/login?error=google-failed&why=${raw ? "state" : "no-cookie"}`);
 
   let profile: Awaited<ReturnType<typeof googleProfile>>;
   try {
     profile = await googleProfile(req, code);
   } catch (e) {
     console.error("Google sign-in failed:", e);
-    redirect("/login?error=google-failed");
+    const why = String(e).match(/invalid_client|invalid_grant|redirect_uri_mismatch/)?.[0] ?? "other";
+    redirect(`/login?error=google-failed&why=${why}`);
   }
 
   if (!profile.email || !profile.verified) redirect("/login?error=google-unverified");
