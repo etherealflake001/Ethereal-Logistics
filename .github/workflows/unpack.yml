@@ -7,14 +7,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip and commit
+      - name: Replace the site with the zip
         run: |
-          unzip -o ./*.zip -d /tmp/proj
-          ROOT=$(dirname "$(find /tmp/proj -name package.json -not -path '*/node_modules/*' | head -1)")
-          cp -a "$ROOT"/. .
+          set -euo pipefail
+          shopt -s nullglob
+          zips=(./*.zip)
+          if [ ${#zips[@]} -ne 1 ]; then echo "Keep exactly one zip in the repo. Found ${#zips[@]}."; exit 1; fi
+          unzip -q "${zips[0]}" -d /tmp/new
+          test -f /tmp/new/package.json
+          rm -rf src public prisma
+          rm -f page.tsx layout.tsx globals.css manifest.ts ./*.jpg
+          cp -a /tmp/new/. .
           rm -f ./*.zip
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -A
-          git commit -m "Unpack Ethereal Logistics"
+          git commit -m "New design for Ethereal Logistics"
           git push
