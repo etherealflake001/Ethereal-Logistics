@@ -12,7 +12,7 @@ export default function Timeline({ status }: { status: string }) {
               <span className={`h-4 w-4 rounded-full border-2 ${done ? "border-brand bg-brand" : "border-line"}`} />
               {i < STEPS.length - 1 && <span className={`min-h-8 w-0.5 flex-1 ${i < at ? "bg-brand" : "bg-line"}`} />}
             </div>
-            <p className={`pb-6 ${done ? "text-white" : "text-dim"} ${i === at ? "font-semibold" : ""}`}>{LABEL[s]}</p>
+            <p className={`pb-6 ${done ? "text-brand" : "text-dim"} ${i === at ? "font-semibold" : ""}`}>{LABEL[s]}</p>
           </li>
         );
       })}

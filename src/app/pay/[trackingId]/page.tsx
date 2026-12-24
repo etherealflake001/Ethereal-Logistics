@@ -22,25 +22,25 @@ export default async function PayPage({ params }: { params: Promise<{ trackingId
   ];
 
   return (
-    <div className="mx-auto max-w-lg rounded-2xl border border-[#D8D5C8] bg-[#F5F3EA] p-6 text-[#173B38] shadow-sm sm:p-8">
-      <h1 className="text-4xl font-bold text-[#173B38]">
+    <div className="mx-auto max-w-lg rounded-md border border-[#D9DCE0] bg-[#F4F5F6] p-6 text-[#0E0F11] shadow-sm sm:p-8">
+      <h1 className="text-4xl font-bold text-[#0E0F11]">
         Confirm and pay
       </h1>
 
-      <dl className="mt-6 border-t border-[#D8D5C8]">
+      <dl className="mt-6 border-t border-[#D9DCE0]">
         {rows.map(([k, v]) => (
           <div
             key={k}
-            className="flex justify-between gap-6 border-b border-[#D8D5C8] py-3"
+            className="flex justify-between gap-6 border-b border-[#D9DCE0] py-3"
           >
-            <dt className="text-[#64736D]">{k}</dt>
-            <dd className="text-right font-medium text-[#173B38]">{v}</dd>
+            <dt className="text-[#565C66]">{k}</dt>
+            <dd className="text-right font-medium text-[#0E0F11]">{v}</dd>
           </div>
         ))}
 
-        <div className="flex justify-between border-b border-[#D8D5C8] py-4">
-          <dt className="font-semibold text-[#173B38]">Total</dt>
-          <dd className="font-display text-3xl font-bold text-[#B98520]">
+        <div className="flex justify-between border-b border-[#D9DCE0] py-4">
+          <dt className="font-semibold text-[#0E0F11]">Total</dt>
+          <dd className="font-display text-3xl font-bold text-[#C8102E]">
             {naira(s.price)}
           </dd>
         </div>
@@ -49,7 +49,7 @@ export default async function PayPage({ params }: { params: Promise<{ trackingId
       <div className="mt-6">
         <PayButton trackingId={s.trackingId} label={naira(s.price)} />
 
-        <p className="mt-3 text-sm leading-relaxed text-[#64736D]">
+        <p className="mt-3 text-sm leading-relaxed text-[#565C66]">
           Pay by card or bank transfer. You will return here when the payment is done.
         </p>
       </div>

@@ -27,7 +27,7 @@ export default function PayButton({ trackingId, label }: { trackingId: string; l
       <button onClick={pay} disabled={busy} className="btn w-full">
         {busy ? "Opening Paystack" : `Pay ${label} with Paystack`}
       </button>
-      {err && <p role="alert" className="mt-3 border border-brand px-3 py-2 text-sm text-white">{err}</p>}
+      {err && <p role="alert" className="mt-3 border border-brand px-3 py-2 text-sm text-brand">{err}</p>}
     </div>
   );
 }

@@ -25,26 +25,23 @@ export default async function TrackPage({
     <div className="relative mx-auto max-w-6xl overflow-hidden">
 
       {/* Ambient cinematic background */}
-      <div className="pointer-events-none absolute -right-32 top-0 h-96 w-96 rounded-full bg-[#E9AD35]/10 blur-3xl animate-float-slow" />
-      <div className="pointer-events-none absolute -left-32 bottom-20 h-96 w-96 rounded-full bg-[#173B38]/10 blur-3xl animate-float" />
 
       <div className="relative">
 
         {/* Page heading */}
         <div className="animate-fade">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#E9AD35]/40 bg-[#E9AD35]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#98701F]">
-            <span className="h-2 w-2 rounded-full bg-[#E9AD35] animate-pulse" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#C8102E]/40 bg-[#C8102E]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#A50D26]">
             Shipment tracking
           </span>
 
-          <h1 className="mt-5 font-display text-5xl font-bold tracking-tight text-[#173B38] sm:text-6xl">
+          <h1 className="mt-5 font-display text-5xl font-bold tracking-tight text-[#0E0F11] sm:text-6xl">
             Every delivery has
-            <span className="block text-[#B98520]">
+            <span className="block text-[#C8102E]">
               a destination.
             </span>
           </h1>
 
-          <p className="mt-4 max-w-xl text-sm leading-7 text-[#65736A] sm:text-base">
+          <p className="mt-4 max-w-xl text-sm leading-7 text-[#565C66] sm:text-base">
             Follow your shipment's journey with real-time tracking
             updates from collection to delivery.
           </p>
@@ -53,10 +50,10 @@ export default async function TrackPage({
         {/* Tracking search */}
         <form
           action="/track"
-          className="mt-9 flex flex-col gap-3 rounded-3xl border border-[#173B38]/10 bg-white/80 p-4 shadow-[0_15px_45px_rgba(23,59,56,0.07)] backdrop-blur-xl transition-all duration-500 hover:shadow-[0_20px_55px_rgba(23,59,56,0.12)] sm:flex-row sm:items-center sm:p-5"
+          className="mt-9 flex flex-col gap-3 rounded-md border border-[#0E0F11]/10 bg-white/80 p-4 transition-all duration-500 sm:flex-row sm:items-center sm:p-5"
         >
           <div className="flex flex-1 items-center gap-3 px-2">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#173B38] text-[#E9AD35]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-[#0E0F11] text-[#C8102E]">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -72,7 +69,7 @@ export default async function TrackPage({
             <div className="min-w-0 flex-1">
               <label
                 htmlFor="tracking-id"
-                className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#65736A]"
+                className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#565C66]"
               >
                 Your tracking number
               </label>
@@ -84,14 +81,14 @@ export default async function TrackPage({
                 defaultValue={tid}
                 aria-label="Tracking ID"
                 placeholder="ETH-1A2B3C4D"
-                className="w-full border-0 bg-transparent py-2 text-base font-semibold tracking-wide text-[#173B38] outline-none placeholder:font-normal placeholder:text-[#A5AAA0] focus:ring-0"
+                className="w-full border-0 bg-transparent py-2 text-base font-semibold tracking-wide text-[#0E0F11] outline-none placeholder:font-normal placeholder:text-[#9AA0A8] focus:ring-0"
               />
             </div>
           </div>
 
-          <button className="group relative overflow-hidden rounded-full bg-[#173B38] px-8 py-4 font-semibold text-[#F5F3EA] shadow-md transition-all duration-300 hover:-translate-y-1 hover:bg-[#24534D] hover:shadow-xl">
-            <span className="relative z-10 transition-colors duration-300 group-hover:text-[#E9AD35]">
-              Track shipment →
+          <button className="group relative overflow-hidden rounded-full bg-[#0E0F11] px-8 py-4 font-semibold text-[#F4F5F6] shadow-md transition-all duration-300 hover:bg-[#2A2D33] hover:shadow-xl">
+            <span className="relative z-10 transition-colors duration-300 group-hover:text-[#C8102E]">
+              Track shipment
             </span>
           </button>
         </form>
@@ -100,7 +97,7 @@ export default async function TrackPage({
         {tid && !s && (
           <div
             role="alert"
-            className="mt-8 animate-rise rounded-3xl border border-red-200 bg-red-50 p-6 text-red-800"
+            className="mt-8 animate-rise rounded-md border border-red-200 bg-red-50 p-6 text-red-800"
           >
             <div className="flex items-start gap-4">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-100 text-lg font-bold">
@@ -126,32 +123,28 @@ export default async function TrackPage({
           <div className="mt-10 space-y-8">
 
             {/* Shipment identity card */}
-            <section className="relative overflow-hidden rounded-3xl bg-[#173B38] p-6 text-[#F5F3EA] shadow-[0_20px_55px_rgba(23,59,56,0.16)] animate-rise sm:p-9">
+            <section className="relative overflow-hidden rounded-md bg-[#0E0F11] p-6 text-[#F4F5F6] animate-rise sm:p-9">
 
-              <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full border border-white/10" />
-              <div className="pointer-events-none absolute -right-8 -top-12 h-48 w-48 rounded-full border border-white/10" />
-              <div className="pointer-events-none absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-[#E9AD35]/10 blur-3xl" />
 
               <div className="relative flex flex-col justify-between gap-7 sm:flex-row sm:items-end">
 
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#D6CDAF]">
-                    <span className="h-2 w-2 rounded-full bg-[#E9AD35] animate-pulse" />
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#C9CDD2]">
                     Shipment identified
                   </div>
 
-                  <p className="mt-4 break-all font-display text-4xl font-bold tracking-wide text-[#E9AD35] sm:text-5xl">
+                  <p className="mt-4 break-all font-display text-4xl font-bold tracking-wide text-[#C8102E] sm:text-5xl">
                     {s.trackingId}
                   </p>
 
-                  <p className="mt-3 text-sm text-[#D6CDAF]">
+                  <p className="mt-3 text-sm text-[#C9CDD2]">
                     {SERVICES[s.service as ServiceKey]?.label ?? s.service}
                     {" "}service
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 backdrop-blur-sm">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#D6CDAF]">
+                <div className="rounded-md border border-white/10 bg-white/5 px-5 py-4">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C9CDD2]">
                     Booked on
                   </p>
 
@@ -167,7 +160,7 @@ export default async function TrackPage({
               </div>
 
               <div className="relative mt-8 flex items-center gap-3 border-t border-white/10 pt-6">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#E9AD35]/15 text-[#E9AD35]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#C8102E]/15 text-[#C8102E]">
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -182,7 +175,7 @@ export default async function TrackPage({
                 </span>
 
                 <div>
-                  <p className="text-xs text-[#D6CDAF]">
+                  <p className="text-xs text-[#C9CDD2]">
                     Current shipment status
                   </p>
                   <p className="mt-1 font-semibold">
@@ -191,8 +184,7 @@ export default async function TrackPage({
                 </div>
 
                 {live && (
-                  <span className="ml-auto flex items-center gap-2 rounded-full border border-[#E9AD35]/30 bg-[#E9AD35]/10 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-[#E9AD35]">
-                    <span className="h-2 w-2 rounded-full bg-[#E9AD35] animate-pulse" />
+                  <span className="ml-auto flex items-center gap-2 rounded-full border border-[#C8102E]/30 bg-[#C8102E]/10 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-[#C8102E]">
                     Live
                   </span>
                 )}
@@ -205,22 +197,21 @@ export default async function TrackPage({
               <section className="animate-rise">
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#98701F]">
+                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A50D26]">
                       Live delivery
                     </span>
 
-                    <h2 className="mt-1 font-display text-3xl font-bold text-[#173B38]">
+                    <h2 className="mt-1 font-display text-3xl font-bold text-[#0E0F11]">
                       Follow your parcel
                     </h2>
                   </div>
 
-                  <span className="flex items-center gap-2 text-xs text-[#65736A]">
-                    <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
+                  <span className="flex items-center gap-2 text-xs text-[#565C66]">
                     Location updates enabled
                   </span>
                 </div>
 
-                <div className="overflow-hidden rounded-3xl border border-[#173B38]/10 bg-white p-2 shadow-[0_15px_45px_rgba(23,59,56,0.08)] sm:p-3">
+                <div className="overflow-hidden rounded-md border border-[#0E0F11]/10 bg-white p-2 sm:p-3">
                   <AutoRefresh ms={15000} />
                   <LiveMap
                     trackingId={s.trackingId}
@@ -228,7 +219,7 @@ export default async function TrackPage({
                   />
                 </div>
 
-                <p className="mt-3 text-xs leading-6 text-[#65736A]">
+                <p className="mt-3 text-xs leading-6 text-[#565C66]">
                   The map displays the latest available rider location.
                   Location updates depend on the rider's device and
                   connection.
@@ -237,36 +228,36 @@ export default async function TrackPage({
             )}
 
             {/* Shipment timeline */}
-            <section className="rounded-3xl border border-[#173B38]/10 bg-white/75 p-5 shadow-[0_12px_40px_rgba(23,59,56,0.05)] backdrop-blur-sm animate-rise sm:p-8">
+            <section className="rounded-md border border-[#0E0F11]/10 bg-white/75 p-5 animate-rise sm:p-8">
 
               <div className="mb-7">
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#98701F]">
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A50D26]">
                   Delivery progress
                 </span>
 
-                <h2 className="mt-2 font-display text-3xl font-bold text-[#173B38]">
+                <h2 className="mt-2 font-display text-3xl font-bold text-[#0E0F11]">
                   Your shipment journey
                 </h2>
 
-                <p className="mt-2 text-sm leading-6 text-[#65736A]">
+                <p className="mt-2 text-sm leading-6 text-[#565C66]">
                   Follow each stage as your parcel makes its way
                   to its destination.
                 </p>
               </div>
 
               {s.status === "PENDING_PAYMENT" ? (
-                <div className="rounded-2xl border border-[#E9AD35]/30 bg-[#E9AD35]/10 p-5">
+                <div className="rounded-md border border-[#C8102E]/30 bg-[#C8102E]/10 p-5">
                   <div className="flex items-start gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E9AD35]/20 text-[#98701F]">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#C8102E]/20 text-[#A50D26]">
                       !
                     </span>
 
                     <div>
-                      <p className="font-semibold text-[#173B38]">
+                      <p className="font-semibold text-[#0E0F11]">
                         {LABEL.PENDING_PAYMENT}
                       </p>
 
-                      <p className="mt-2 text-sm leading-6 text-[#65736A]">
+                      <p className="mt-2 text-sm leading-6 text-[#565C66]">
                         Tracking starts once payment is received.
                         Your shipment will then progress through
                         its delivery stages.
@@ -282,15 +273,15 @@ export default async function TrackPage({
 
             {/* Footer reassurance */}
             <div className="flex flex-col items-center gap-2 py-5 text-center">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#173B38]/10 text-[#173B38]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0E0F11]/10 text-[#0E0F11]">
                 ✓
               </span>
 
-              <p className="font-semibold text-[#173B38]">
+              <p className="font-semibold text-[#0E0F11]">
                 Your delivery matters to us.
               </p>
 
-              <p className="max-w-md text-xs leading-6 text-[#65736A]">
+              <p className="max-w-md text-xs leading-6 text-[#565C66]">
                 Keep your tracking number safe. You can use it
                 anytime to check your shipment's progress.
               </p>

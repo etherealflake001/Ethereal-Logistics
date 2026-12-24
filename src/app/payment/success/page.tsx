@@ -21,7 +21,7 @@ export default async function SuccessPage({
         <>
           <h1 className="text-4xl font-bold">Payment received</h1>
           <p className="mt-4">Your booking is confirmed. Keep this tracking ID to follow your parcel.</p>
-          <p className="mt-6 font-display text-5xl font-bold text-white">{s.trackingId}</p>
+          <p className="mt-6 font-display text-5xl font-bold text-brand">{s.trackingId}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href={`/track?id=${s.trackingId}`} className="btn">Track this parcel</Link>
             <Link href="/dashboard" className="btn-ghost">My bookings</Link>

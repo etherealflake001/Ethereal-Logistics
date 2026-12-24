@@ -9,8 +9,8 @@ type Leaflet = typeof import("leaflet");
 type Pt = { lat: number; lon: number } | null;
 type LL = [number, number];
 
-const OLIVE = "#173B38";
-const GOLD = "#E9AD35";
+const OLIVE = "#0E0F11";
+const GOLD = "#C8102E";
 const GLIDE_MS = 1600; // how long the parcel takes to slide to each new position
 const MAX_TRAIL = 200;
 
@@ -211,31 +211,30 @@ export default function LiveMap({ trackingId, initial }: { trackingId: string; i
 
   return (
     <div>
-      <div className="relative overflow-hidden rounded-2xl border border-[#173B38]/10 bg-[#E9E6D8]">
+      <div className="relative overflow-hidden rounded-md border border-[#0E0F11]/10 bg-[#E9E6D8]">
         <div ref={box} className="h-80 w-full sm:h-[26rem]" />
 
         {data.live && !data.rider && (
-          <div className="pointer-events-none absolute left-3 top-3 z-[1000] flex items-center gap-2 rounded-full bg-[#173B38] px-4 py-2 text-xs font-semibold text-[#F5F3EA] shadow-lg">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[#E9AD35]" />
+          <div className="pointer-events-none absolute left-3 top-3 z-[1000] flex items-center gap-2 rounded-full bg-[#0E0F11] px-4 py-2 text-xs font-semibold text-[#F4F5F6] shadow-lg">
             Waiting for the rider's location
           </div>
         )}
       </div>
 
       {!data.live ? (
-        <p className="mt-3 text-sm text-[#65736A]">This delivery is complete.</p>
+        <p className="mt-3 text-sm text-[#565C66]">This delivery is complete.</p>
       ) : (
-        <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#65736A]">
+        <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#565C66]">
           <li className="flex items-center gap-2">
-            <span className="h-3.5 w-3.5 rounded-full border-[3px] border-[#173B38] bg-[#E9AD35]" />
+            <span className="h-3.5 w-3.5 rounded-full border-[3px] border-[#0E0F11] bg-[#C8102E]" />
             Your parcel, updating every few seconds
           </li>
           <li className="flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full bg-[#173B38]" />
+            <span className="h-3 w-3 rounded-full bg-[#0E0F11]" />
             Pickup
           </li>
           <li className="flex items-center gap-2">
-            <span className="h-3.5 w-3.5 rounded-full border-[3px] border-[#E9AD35] bg-white" />
+            <span className="h-3.5 w-3.5 rounded-full border-[3px] border-[#C8102E] bg-white" />
             Drop-off
           </li>
         </ul>

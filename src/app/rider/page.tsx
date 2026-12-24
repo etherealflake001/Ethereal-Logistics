@@ -24,12 +24,12 @@ export default async function RiderPage() {
         <ul className="mt-6 space-y-6">
           {jobs.map((s) => (
             <li key={s.id} className="border border-line bg-panel p-5">
-              <p className="font-display text-3xl font-bold text-white">{s.trackingId}</p>
+              <p className="font-display text-3xl font-bold text-brand">{s.trackingId}</p>
               <dl className="mt-3 space-y-3 text-sm">
                 {[["Pickup", s.pickup], ["Drop-off", s.dropoff]].map(([k, addr]) => (
                   <div key={k}>
                     <dt className="text-dim">{k}</dt>
-                    <dd className="text-white">{addr}</dd>
+                    <dd className="text-brand">{addr}</dd>
                     <a href={navTo(addr)} target="_blank" rel="noreferrer" className="underline underline-offset-4">
                       Navigate
                     </a>
@@ -37,13 +37,13 @@ export default async function RiderPage() {
                 ))}
                 <div>
                   <dt className="text-dim">Weight</dt>
-                  <dd className="text-white">{s.weightKg} kg</dd>
+                  <dd className="text-brand">{s.weightKg} kg</dd>
                 </div>
               </dl>
               <form action={setStatus} className="mt-4 flex gap-2">
                 <input type="hidden" name="id" value={s.id} />
                 <select name="status" defaultValue={s.status === "PAID" ? "PICKED_UP" : s.status} aria-label="Status"
-                  className="flex-1 border border-line bg-black px-2 py-2 text-white">
+                  className="flex-1 border border-line bg-white px-2 py-2 text-brand">
                   {STEPS.slice(1).map((st) => (
                     <option key={st} value={st}>{LABEL[st]}</option>
                   ))}

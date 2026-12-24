@@ -1,65 +1,30 @@
-
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Barlow_Condensed, IBM_Plex_Sans } from "next/font/google";
+import { Archivo } from "next/font/google";
 import Nav from "@/components/Nav";
 import MotionController from "@/components/MotionController";
 import { company } from "@/lib/company";
 import "./globals.css";
 
-const display = Barlow_Condensed({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--f-display",
-});
-
-const body = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--f-body",
-});
+const sans = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--f-sans" });
 
 export const metadata: Metadata = {
   title: company.name,
-  icons: {
-    icon: "/icon-192.png",
-    apple: "/icon-192.png",
-  },
-  description: "Door-to-door delivery with a tracking ID for every shipment.",
+  description: "Parcel delivery from Enugu across Nigeria, with a tracking ID for every shipment.",
+  icons: { icon: "/icon.svg", apple: "/icon-192.png" },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
-      <body>
+    <html lang="en" className={sans.variable}>
+      <body className="overflow-x-clip">
         <MotionController />
         <Nav />
-
-        <main className="mx-auto min-h-[70vh] max-w-6xl px-5 py-10">
-          {children}
-        </main>
-
-        <footer className="border-t border-line">
-          <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-8 gap-y-2 px-5 py-8 text-sm text-dim">
-            <p>
-              © {new Date().getFullYear()} {company.name}
-            </p>
-            <p>{company.email}</p>
-            <p>{company.phone}</p>
-
-            {company.socials.map(([label, url]) => (
-              <a
-                key={label}
-                href={url}
-                className="hover:text-white transition-colors duration-300"
-              >
-                {label}
-              </a>
-            ))}
+        <main className="wrap min-h-[70vh] py-10">{children}</main>
+        <footer className="bg-[#0E0F11] text-[#C9CDD2]">
+          <div className="wrap flex flex-wrap justify-between gap-6 py-10 text-sm">
+            <p>© {new Date().getFullYear()} {company.name}<br />{company.address}</p>
+            <p><a href={`tel:${company.phone.replace(/\s/g, "")}`}>{company.phone}</a><br />Open {company.hours}</p>
           </div>
         </footer>
       </body>

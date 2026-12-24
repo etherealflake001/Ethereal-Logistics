@@ -6,14 +6,15 @@ import { LABEL, STEPS } from "@/lib/status";
 import { naira } from "@/lib/pricing";
 import AddRiderForm from "@/components/AddRiderForm";
 
-const select = "border border-line bg-black px-2 py-1.5 text-white";
-const small = "border border-silver/50 px-3 py-1.5 text-white hover:border-white";
+const select = "border border-line bg-white px-2 py-1.5 text-brand";
+const small = "border border-silver/50 px-3 py-1.5 text-brand hover:border-brand";
 
 export default async function StaffPage() {
   await requireUser("STAFF");
-  const [list, riders] = await Promise.all([
+  const [list, riders, quotes] = await Promise.all([
     db.shipment.findMany({ include: { user: true }, orderBy: { createdAt: "desc" } }),
     db.user.findMany({ where: { role: "RIDER" }, orderBy: { name: "asc" } }),
+    db.internationalQuoteRequest.findMany({ include: { user: true }, orderBy: { createdAt: "desc" } }),
   ]);
 
   return (
@@ -40,7 +41,7 @@ export default async function StaffPage() {
             {list.map((s) => (
               <tr key={s.id} className="border-b border-line align-top">
                 <td className="py-3 pr-4">
-                  <Link href={`/track?id=${s.trackingId}`} className="text-white underline underline-offset-4">{s.trackingId}</Link>
+                  <Link href={`/track?id=${s.trackingId}`} className="text-brand underline underline-offset-4">{s.trackingId}</Link>
                 </td>
                 <td className="py-3 pr-4">{s.user.name}</td>
                 <td className="py-3 pr-4">{s.pickup} to {s.dropoff}</td>
@@ -80,6 +81,18 @@ export default async function StaffPage() {
         </table>
         {list.length === 0 && <p className="mt-6">No shipments yet.</p>}
       </div>
+
+      <h2 className="mt-12 text-2xl font-bold">International quote requests</h2>
+      {quotes.length === 0 && <p className="mt-3 text-dim">No requests yet.</p>}
+      <ul className="mt-3">
+        {quotes.map((q) => (
+          <li key={q.id} className="border-b border-line py-4 text-sm">
+            <p className="font-semibold">{q.reference}: {q.originCity}, {q.originCountry} to {q.destinationCity}, {q.destinationCountry}</p>
+            <p>{q.transportMode === "AIR" ? "Air" : "Ocean"}, {q.weightKg} kg. {q.cargoDescription}</p>
+            <p className="text-dim">{q.user.name}, <a className="underline" href={`mailto:${q.user.email}`}>{q.user.email}</a>{q.customerNote ? `. Note: ${q.customerNote}` : ""}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
