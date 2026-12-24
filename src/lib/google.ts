@@ -6,12 +6,14 @@ const AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const JWKS = createRemoteJWKSet(new URL("https://www.googleapis.com/oauth2/v3/certs"));
 
+const env = (name: string) => (process.env[name] ?? "").trim();
+
 export const googleConfigured = () =>
-  Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
+  Boolean(env("GOOGLE_CLIENT_ID") && env("GOOGLE_CLIENT_SECRET"));
 
 // Same rule the checkout uses: APP_URL if set, otherwise the address the request came in on.
 export const appUrl = (req: Request) =>
-  (process.env.APP_URL || new URL(req.url).origin).replace(/\/$/, "");
+  (env("APP_URL") || new URL(req.url).origin).replace(/\/$/, "");
 
 export const redirectUri = (req: Request) => `${appUrl(req)}/api/auth/google/callback`;
 
@@ -22,7 +24,7 @@ export function safeNext(next: string | null | undefined) {
 
 export function googleAuthUrl(req: Request, state: string) {
   const params = new URLSearchParams({
-    client_id: process.env.GOOGLE_CLIENT_ID ?? "",
+    client_id: env("GOOGLE_CLIENT_ID"),
     redirect_uri: redirectUri(req),
     response_type: "code",
     scope: "openid email profile",
@@ -33,7 +35,7 @@ export function googleAuthUrl(req: Request, state: string) {
 }
 
 export async function googleProfile(req: Request, code: string) {
-  const clientId = process.env.GOOGLE_CLIENT_ID ?? "";
+  const clientId = env("GOOGLE_CLIENT_ID");
 
   const res = await fetch(TOKEN_URL, {
     method: "POST",
@@ -41,13 +43,13 @@ export async function googleProfile(req: Request, code: string) {
     body: new URLSearchParams({
       code,
       client_id: clientId,
-      client_secret: process.env.GOOGLE_CLIENT_SECRET ?? "",
+      client_secret: env("GOOGLE_CLIENT_SECRET"),
       redirect_uri: redirectUri(req),
       grant_type: "authorization_code",
     }),
     cache: "no-store",
   });
-  if (!res.ok) throw new Error("Google did not accept the sign-in code.");
+  if (!res.ok) throw new Error(`Google token error: ${await res.text()}`);
 
   const { id_token } = (await res.json()) as { id_token?: string };
   if (!id_token) throw new Error("Google did not return an identity token.");
