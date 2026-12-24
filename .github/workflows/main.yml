@@ -1,0 +1,23 @@
+name: Unpack project
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace the site with the new zip
+        run: |
+          set -euo pipefail
+          test -f ethereal-professional.zip
+          unzip -q ethereal-professional.zip -d /tmp/new
+          rm -rf src public prisma
+          rm -f page.tsx layout.tsx globals.css manifest.ts ./*.jpg
+          cp -a /tmp/new/. .
+          rm -f ./*.zip
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -m "New design for Ethereal Logistics"
+          git push
