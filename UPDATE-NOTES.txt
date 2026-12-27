@@ -1,0 +1,18 @@
+ETHEREAL LOGISTICS — UI UPDATE NOTES
+
+Changes in this version:
+- Removed the top-level "My account" and "Log out" links from the header.
+- Moved account home and log out into the hamburger menu for signed-in users.
+- Added an account-home house icon and a slim page scroll-progress bar.
+- Restyled the customer dashboard with a welcome panel, booking stats, and a clearer empty state / booking list.
+- Reworked the homepage hero to use the existing public/videos/delivery.mp4 as a full-bleed background video while keeping the hero copy and calls to action visible.
+- Added play/pause and sound controls, plus reduced-motion handling.
+- Changed the hero headline to "Say less. It's coming."
+- Added subtle entrance, hover, menu, and scroll-cue animations.
+- Expanded the FAQ from 4 to 7 questions.
+
+No new runtime dependencies were added. Existing authentication, booking, tracking, and payment flows were left in place.
+
+Validation:
+- Checked TypeScript/TSX syntax for all edited files.
+- A full Next.js production build was not run in this environment because npm dependencies could not be installed (the package registry was unavailable).
