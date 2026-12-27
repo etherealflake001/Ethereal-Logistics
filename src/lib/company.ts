@@ -3,7 +3,7 @@ export const company = {
   name: "Ethereal Logistics",
   tagline: "Deliveries you can follow from pickup to door.",
   about:
-    "Ethereal Logistics is a delivery company based in Independence Layout, Enugu. We move parcels, documents and business shipments from anywhere to anywhere, across Nigeria and overseas, with same-day riders in Enugu for now. Every shipment gets a tracking ID at booking and the status updates at every handover, so senders and receivers always know where a parcel is.",
+    "Based in Enugu. Delivering across Nigeria and overseas.",
   coverage:
     "We ship between any two places in Nigeria and quote for international shipments. We are based in Enugu, where our riders cover same-day jobs for now.",
   address: "164 Ugwuaji Road, Independence Layout, Enugu",

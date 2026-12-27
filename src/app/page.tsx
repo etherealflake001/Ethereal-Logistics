@@ -31,8 +31,8 @@ export default function Home() {
               Logistics, without the runaround
             </div>
             <h1 className="hero-headline max-w-3xl text-5xl font-bold leading-[.98] tracking-[-.055em] sm:text-7xl lg:text-[88px]">
-              <span className="hero-word hero-word--one block">Say less.</span>
-              <span className="hero-word hero-word--two block text-[#FF9A6C]">It’s coming.</span>
+              <span className="block">{["Say", "less."].map((w, i) => <span key={w} className="word" style={{ animationDelay: `${i * 180}ms` }}>{w}&nbsp;</span>)}</span>
+              <span className="block text-[#FF9A6C]">{["It’s", "coming."].map((w, i) => <span key={w} className="word" style={{ animationDelay: `${360 + i * 180}ms` }}>{w}&nbsp;</span>)}</span>
             </h1>
             <p className="mt-7 max-w-xl text-base leading-7 text-white/80 sm:text-lg sm:leading-8">
               Land, sea and air. From the first mile to the final doorstep, your delivery is in motion.
@@ -83,7 +83,7 @@ export default function Home() {
           <div className="md:sticky md:top-28 md:self-start">
             <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#E95D25]">A little clarity</p>
             <h2 className="mt-3 text-4xl font-bold sm:text-5xl">Good questions. Straight answers.</h2>
-            <p className="mt-5 text-lg text-dim">{company.about}</p>
+            <p className="mt-5 text-lg text-dim">Sending something shouldn’t feel like guesswork. Here’s what to know before your parcel leaves.</p>
             <Link href="/book" className="btn mt-7">Make a booking <span aria-hidden="true">↗</span></Link>
           </div>
           <div className="faq-list">

@@ -211,3 +211,20 @@ footer a.btn { display: inline-flex; }
 @media (max-width: 640px) {
   .hero-video.bleed { min-height: 650px; }
 }
+
+.word { display: inline-block; animation: word-up .7s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes word-up { from { opacity: 0; transform: translateY(.6em); } }
+.faq-item::details-content { block-size: 0; overflow: hidden; transition: block-size .35s ease, content-visibility .35s allow-discrete; }
+.faq-item[open]::details-content { block-size: auto; }
+.faq-item { interpolate-size: allow-keywords; }
+.faq-plus { transition: transform .45s cubic-bezier(.3,1.7,.5,1) !important; }
+.faq-item[open] .faq-plus { transform: rotate(135deg); }
+a:hover .logo-dot { animation: dot-run 1s ease-in-out; }
+@keyframes dot-run { 25% { transform: translate(-1px,-7px); } 50% { transform: translate(-14px,0); } 75% { transform: translate(-1px,7px); } }
+.zoom { position: absolute; top: 50%; left: 0; width: 34px; margin-top: -11px; animation: zoom .7s ease-in both; }
+@keyframes zoom { from { left: -36px; } to { left: 100%; } }
+.draw { stroke-dasharray: 1; animation: draw 1s ease both; }
+.draw-late { animation-delay: 1s; }
+.tick-bg { transform-origin: 60px 20px; animation: tick-pop .4s .8s cubic-bezier(.3,1.7,.5,1) both; }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes tick-pop { from { transform: scale(0); } }
