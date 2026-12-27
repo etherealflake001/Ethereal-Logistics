@@ -4,10 +4,10 @@ import { logout } from "@/app/actions";
 
 export default async function Nav() {
   const user = await getUser();
-  const link = "whitespace-nowrap py-2 text-sm font-medium text-[#C5D2E0] hover:text-white";
+  const link = "whitespace-nowrap py-2 text-sm font-medium text-[#424245] hover:text-black";
 
   return (
-    <header className="sticky top-0 z-50 bg-[#0A1B2E] text-white">
+    <header className="sticky top-0 z-50 border-b border-line bg-white/80 text-[#1D1D1F] backdrop-blur-xl">
       <nav aria-label="Main" className="wrap flex flex-wrap items-center gap-x-6 gap-y-1 py-3">
         <Link href="/" className="mr-auto flex items-center gap-2.5 text-lg font-bold">
           <img src="/icon.svg" alt="" width={32} height={32} />

@@ -93,7 +93,7 @@ export default function AuthForm({ mode, next, error }: { mode: "login" | "regis
       {message && (
         <p
           role="alert"
-          className="rounded-lg border border-[#FF6B2C]/40 bg-[#FFF0E8] px-3 py-3 text-sm font-medium text-[#0A1B2E]"
+          className="rounded-lg border border-[#FF6B2C]/40 bg-[#FFF0E8] px-3 py-3 text-sm font-medium text-[#1D1D1F]"
         >
           {message}
         </p>

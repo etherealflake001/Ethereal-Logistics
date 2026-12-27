@@ -46,7 +46,7 @@ export async function sendEmail({
 
 export function welcomeEmail(name: string) {
   return `
-    <div style="font-family: Arial, sans-serif; color: #0A1B2E; padding: 24px;">
+    <div style="font-family: Arial, sans-serif; color: #1D1D1F; padding: 24px;">
       <h1>Welcome to Ethereal Logistics, ${name.replace(/[<>&]/g, "")}!</h1>
       <p>Thank you for creating an account with us.</p>
       <p>We're delighted to have you on board.</p>
@@ -65,7 +65,7 @@ export function shipmentStatusEmail(
   status: string
 ) {
   return `
-    <div style="font-family: Arial, sans-serif; color: #0A1B2E; padding: 24px;">
+    <div style="font-family: Arial, sans-serif; color: #1D1D1F; padding: 24px;">
       <h1>Shipment Update</h1>
       <p>Hello ${name},</p>
       <p>Your shipment status has been updated.</p>

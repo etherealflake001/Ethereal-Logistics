@@ -481,7 +481,7 @@ export async function requestInternationalQuote(
     };
   }
 
-  if (!["AIR", "OCEAN"].includes(values.transportMode)) {
+  if (!["AIR", "OCEAN", "LAND"].includes(values.transportMode)) {
     return {
       error: "Choose air freight or ocean freight.",
       values,
@@ -543,7 +543,7 @@ export async function requestInternationalQuote(
         .filter(Boolean)
         .join(", "),
 
-      transportMode: values.transportMode as "AIR" | "OCEAN",
+      transportMode: values.transportMode as "AIR" | "OCEAN" | "LAND",
       weightKg: kg,
       lengthCm: length,
       widthCm: width,

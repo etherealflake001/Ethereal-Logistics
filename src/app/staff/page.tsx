@@ -88,7 +88,7 @@ export default async function StaffPage() {
         {quotes.map((q) => (
           <li key={q.id} className="border-b border-line py-4 text-sm">
             <p className="font-semibold">{q.reference}: {q.originCity}, {q.originCountry} to {q.destinationCity}, {q.destinationCountry}</p>
-            <p>{q.transportMode === "AIR" ? "Air" : "Ocean"}, {q.weightKg} kg. {q.cargoDescription}</p>
+            <p>{{ AIR: "Air", OCEAN: "Sea", LAND: "Land" }[q.transportMode]}, {q.weightKg} kg. {q.cargoDescription}</p>
             <p className="text-dim">{q.user.name}, <a className="underline" href={`mailto:${q.user.email}`}>{q.user.email}</a>{q.customerNote ? `. Note: ${q.customerNote}` : ""}</p>
           </li>
         ))}
