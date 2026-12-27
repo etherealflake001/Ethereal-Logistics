@@ -74,7 +74,6 @@ export default function Home() {
         <p className="mt-4 text-dim">{company.address}. Open {company.hours}.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <a className="btn" href={`https://wa.me/${company.whatsapp}`}>Message us on WhatsApp</a>
-          <a className="btn-ghost" href={`tel:${company.phone.replace(/\s/g, "")}`}>Call {company.phone}</a>
         </div>
       </section>
     </div>

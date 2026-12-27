@@ -23,11 +23,19 @@ function GoogleIcon() {
   );
 }
 
-export default function AuthForm({ mode, next, error }: { mode: "login" | "register"; next?: string; error?: string }) {
+const WHY: Record<string, string> = {
+  invalid_client: "The Google client ID or secret is wrong.",
+  redirect_uri_mismatch: "This site's address is missing from the Google redirect URIs.",
+  invalid_grant: "The sign-in expired. Start again.",
+  "no-cookie": "Your browser did not keep the sign-in cookie.",
+  state: "The sign-in expired. Start again.",
+};
+
+export default function AuthForm({ mode, next, error, why, reset }: { mode: "login" | "register"; next?: string; error?: string; why?: string; reset?: string }) {
   const [state, action, pending] = useActionState(mode === "login" ? login : register, undefined);
   const v = state?.values;
   const isLogin = mode === "login";
-  const message = state?.error ?? (error ? GOOGLE_ERRORS[error] : undefined);
+  const message = state?.error ?? (error ? `${GOOGLE_ERRORS[error] ?? ""}${why ? ` ${WHY[why] ?? ""} (code: ${why})` : ""}` : undefined);
   const googleHref = `/api/auth/google${next ? `?next=${encodeURIComponent(next)}` : ""}`;
 
   return (
@@ -80,6 +88,9 @@ export default function AuthForm({ mode, next, error }: { mode: "login" | "regis
           className="field"
         />
       </div>
+
+      {isLogin && <Link href="/forgot-password" className="inline-block text-sm underline underline-offset-4">Forgot password?</Link>}
+      {reset && <p role="status" className="text-sm font-medium">Your password has been changed. Log in with the new one.</p>}
 
       {!isLogin && (
         <div>

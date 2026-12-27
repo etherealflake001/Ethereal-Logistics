@@ -1,4 +1,5 @@
 import Link from "next/link";
+import KeepAlive from "@/components/KeepAlive";
 import { getUser, homeFor } from "@/lib/session";
 import { logout } from "@/app/actions";
 
@@ -21,6 +22,7 @@ export default async function Nav() {
         </div>
         {user ? (
           <div className="flex items-center gap-4">
+            <KeepAlive />
             <Link href={homeFor(user.role)} className={link}>My account</Link>
             <form action={logout}><button className={link}>Log out</button></form>
           </div>

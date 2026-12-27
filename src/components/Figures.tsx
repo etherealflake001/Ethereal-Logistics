@@ -28,7 +28,7 @@ export default function Figures() {
         {figures.map((f) => (
           <div key={f.label} className="flex flex-col-reverse">
             <dt className="text-dim">{f.label}</dt>
-            <dd className="text-6xl font-bold tracking-tight">{Math.round(f.value * p).toLocaleString("en-NG")}{f.suffix}</dd>
+            <dd className="text-5xl lg:text-6xl font-bold tracking-tight">{typeof f.value === "string" ? f.value : Math.round(f.value * p).toLocaleString("en-NG")}{f.suffix}</dd>
           </div>
         ))}
       </dl>

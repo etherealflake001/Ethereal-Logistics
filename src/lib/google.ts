@@ -6,14 +6,21 @@ const AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const JWKS = createRemoteJWKSet(new URL("https://www.googleapis.com/oauth2/v3/certs"));
 
-const env = (name: string) => (process.env[name] ?? "").trim();
+const env = (name: string) => (process.env[name] ?? "").trim().replace(/^["']|["']$/g, "");
 
 export const googleConfigured = () =>
   Boolean(env("GOOGLE_CLIENT_ID") && env("GOOGLE_CLIENT_SECRET"));
 
-// Same rule the checkout uses: APP_URL if set, otherwise the address the request came in on.
-export const appUrl = (req: Request) =>
-  (env("APP_URL") || new URL(req.url).origin).replace(/\/$/, "");
+// APP_URL if it is usable, otherwise the address the request came in on.
+export function appUrl(req: Request) {
+  const here = req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? new URL(req.url).host;
+  const local = here.startsWith("localhost");
+  let set = env("APP_URL");
+  if (set && !/^https?:\/\//.test(set)) set = `https://${set}`;
+  // A localhost value copied into the live settings would break sign-in, so ignore it there.
+  if (set && (local || !set.includes("localhost"))) return new URL(set).origin;
+  return `${local ? "http" : "https"}://${here}`;
+}
 
 export const redirectUri = (req: Request) => `${appUrl(req)}/api/auth/google/callback`;
 

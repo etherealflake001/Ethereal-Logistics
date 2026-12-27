@@ -3,20 +3,20 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { db } from "./db";
 
-const NAME = "eth_session";
+const NAME = "eth_s2";
 const key = () => new TextEncoder().encode(process.env.SESSION_SECRET);
 
 export async function createSession(userId: string) {
+  const user = await db.user.findUnique({ where: { id: userId }, select: { role: true } });
   const token = await new SignJWT({ userId })
     .setProtectedHeader({ alg: "HS256" })
-    .setExpirationTime("7d")
+    .setExpirationTime(user?.role === "RIDER" ? "12h" : "10m")
     .sign(key());
   (await cookies()).set(NAME, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
-    maxAge: 60 * 60 * 24 * 7,
   });
 }
 

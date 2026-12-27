@@ -6,6 +6,7 @@ import MotionController from "@/components/MotionController";
 import { company } from "@/lib/company";
 import Footer from "@/components/Footer";
 import Cookies from "@/components/Cookies";
+import WhatsApp from "@/components/WhatsApp";
 import "./globals.css";
 
 const sans = Inter({ subsets: ["latin"], variable: "--f-sans" });
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main className="wrap min-h-[70vh] py-10">{children}</main>
         <Footer />
         <Cookies />
+        <WhatsApp />
       </body>
     </html>
   );
