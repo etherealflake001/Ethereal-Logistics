@@ -190,7 +190,7 @@ export async function bookShipment(
   let info: Awaited<ReturnType<typeof routeInfo>>;
 
   try {
-    info = await routeInfo(values.pickup, values.dropoff);
+    info = await routeInfo(values.pickup, values.dropoff, val(fd, "pickupPin"), val(fd, "dropoffPin"));
   } catch (e) {
     return {
       error: (e as Error).message,

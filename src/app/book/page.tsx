@@ -1,5 +1,7 @@
 "use client";
 
+import PinPicker from "@/components/PinPicker";
+
 import { useActionState, useEffect, useState } from "react";
 import {
   bookShipment,
@@ -232,6 +234,7 @@ export default function BookPage() {
 
                 <form action={domesticAction} className="space-y-7">
                   <div className="space-y-5">
+                    <div>
                     <Field
                       label="Pickup address"
                       name="pickup"
@@ -239,9 +242,12 @@ export default function BookPage() {
                       placeholder="Street, area, city"
                       required
                     />
+                    <PinPicker name="pickupPin" label="Pickup" />
+                    </div>
 
                     <div className="ml-3 h-7 border-l-2 border-dashed border-[#FF6B2C]" />
 
+                    <div>
                     <Field
                       label="Drop-off address"
                       name="dropoff"
@@ -249,6 +255,8 @@ export default function BookPage() {
                       placeholder="Street, area, city"
                       required
                     />
+                    <PinPicker name="dropoffPin" label="Delivery" />
+                    </div>
                   </div>
 
                   <div className="border-t border-[#1D1D1F]/10 pt-6">
