@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 const modes = [
@@ -97,7 +97,15 @@ function Scene({ mode }: { mode: string }) {
 
 export default function Freight() {
   const [i, setI] = useState(0);
+  const [auto, setAuto] = useState(true);
   const m = modes[i];
+
+  // Moves Land > Sea > Air every 5s until a button is clicked
+  useEffect(() => {
+    if (!auto || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setI((n) => (n + 1) % modes.length), 5000);
+    return () => clearInterval(t);
+  }, [auto]);
   return (
     <section className="bleed bg-[#1D1D1F] text-white">
       <div className="wrap grid items-center gap-8 py-20 md:grid-cols-2">
@@ -105,7 +113,7 @@ export default function Freight() {
           <h2 className="text-4xl font-bold sm:text-5xl">Land, sea and air.</h2>
           <div className="mt-8 flex gap-2">
             {modes.map((x, n) => (
-              <button key={x.name} aria-pressed={n === i} onClick={() => setI(n)} className={`rounded-full px-6 py-2.5 font-semibold ${n === i ? "bg-white text-[#1D1D1F]" : "bg-white/10"}`}>{x.name}</button>
+              <button key={x.name} aria-pressed={n === i} onClick={() => { setAuto(false); setI(n); }} className={`rounded-full px-6 py-2.5 font-semibold ${n === i ? "bg-white text-[#1D1D1F]" : "bg-white/10"}`}>{x.name}</button>
             ))}
           </div>
           <p key={m.name} className="pop mt-6 max-w-sm text-lg text-[#D2D2D7]">{m.text}</p>
