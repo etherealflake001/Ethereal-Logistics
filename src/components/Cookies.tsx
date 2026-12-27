@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 
 export default function Cookies() {
   const [open, setOpen] = useState(false);
+  const [custom, setCustom] = useState(false);
+  const [remember, setRemember] = useState(false);
   useEffect(() => {
     setOpen(!document.cookie.includes("eth_consent="));
     const show = () => setOpen(true);
@@ -19,11 +21,19 @@ export default function Cookies() {
   }
   if (!open) return null;
   return (
-    <div role="region" aria-label="Cookie choices" className="pop fixed inset-x-3 bottom-3 z-50 mx-auto max-w-md rounded-3xl border border-line bg-white p-5 text-sm text-[#1D1D1F] shadow-2xl">
-      <p><b>Cookies.</b> We need some to keep you signed in. With your permission, one more remembers the last parcel you tracked.</p>
-      <div className="mt-4 flex gap-2">
-        <button className="btn-ghost flex-1" onClick={() => choose("needed")}>Only needed</button>
-        <button className="btn-ghost flex-1" onClick={() => choose("all")}>Allow</button>
+    <div role="region" aria-label="Cookie choices" className="pop fixed bottom-3 left-3 right-20 z-50 max-w-sm rounded-2xl border border-line bg-white p-3 text-xs text-[#1D1D1F] shadow-2xl">
+      <p><b>Cookies.</b> Some keep you signed in. Allow one to remember your last parcel?</p>
+      {custom && (
+        <div className="pop mt-2 space-y-1">
+          <label className="flex min-h-9 items-center gap-2"><input type="checkbox" checked disabled /> Sign-in cookies (always on)</label>
+          <label className="flex min-h-9 items-center gap-2"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> Remember my last tracking number</label>
+          <button className="btn-ghost w-full" onClick={() => choose(remember ? "all" : "needed")}>Save my choice</button>
+        </div>
+      )}
+      <div className="mt-2 flex gap-2">
+        <button className="btn-ghost flex-1 !px-2" onClick={() => choose("needed")}>Decline</button>
+        <button className="btn-ghost flex-1 !px-2" aria-expanded={custom} onClick={() => setCustom(!custom)}>Choose</button>
+        <button className="btn flex-1 !px-2" onClick={() => choose("all")}>Allow</button>
       </div>
     </div>
   );

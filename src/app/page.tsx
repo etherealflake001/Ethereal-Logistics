@@ -11,10 +11,10 @@ const services = [
   ["International", "Land, sea or air. Tell us what you are sending.", "/book?type=international"],
 ];
 const faqs = [
-  ["Can you collect outside Enugu?", "Yes. We are based in Enugu and arrange deliveries from anywhere to anywhere."],
-  ["How do I pay?", "By card or bank transfer when you book."],
-  ["How do I track a parcel?", "Enter your tracking ID. When a rider is sharing their location, you can also see it on a map."],
-  ["How do I send something abroad?", "Ask for an international quote and we will reply about land, sea or air."],
+  ["Can you collect outside Enugu?", "Yes. Our base is in Enugu, but you can send from anywhere to anywhere. Enter both addresses when you book. If the map cannot find one, drop a pin on the exact spot."],
+  ["How do I pay?", "You pay when you book, by card or bank transfer through Paystack. You see the price before paying, and you get a tracking ID once payment goes through."],
+  ["How do I track a parcel?", "Type your tracking ID into the tracking box to see the current stage. When a rider is sharing their location, you can also follow them on a map."],
+  ["How do I send something abroad?", "Ask for an international quote and tell us what you are sending, its weight and where it is going. We reply about land, sea or air. Duties and customs charges may apply."],
 ];
 
 export default function Home() {
@@ -22,12 +22,17 @@ export default function Home() {
     <div className="-my-10">
       <section className="rise py-14 text-center md:py-20">
         <h1 className="mx-auto max-w-4xl text-5xl font-bold sm:text-7xl lg:text-8xl">Anywhere to anywhere.</h1>
-        <p className="mx-auto mt-5 max-w-xl text-xl text-dim">Parcels and freight by land, sea and air, booked and tracked online.</p>
+        <p className="mx-auto mt-5 max-w-xl text-xl text-dim">Land, sea and air. Tracked all the way.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/book" className="btn">Get a price</Link>
           <Link href="/track" className="btn-ghost">Track a parcel</Link>
         </div>
         <div className="mt-12"><HeroVideo /></div>
+      </section>
+
+      <section className="py-8 text-center">
+        <h2 className="text-4xl font-bold sm:text-5xl">Where is your parcel?</h2>
+        <div className="flex justify-center"><HeroTrack /></div>
       </section>
 
       <section id="services" className="py-10">
@@ -47,11 +52,6 @@ export default function Home() {
       <Figures />
       <Freight />
 
-      <section className="py-20 text-center">
-        <h2 className="text-4xl font-bold sm:text-5xl">Where is your parcel?</h2>
-        <div className="flex justify-center"><HeroTrack /></div>
-      </section>
-
       <section id="about" className="bleed bg-mist">
         <div className="wrap grid gap-10 py-20 md:grid-cols-2">
           <div>
@@ -62,7 +62,7 @@ export default function Home() {
             {faqs.map(([q, a]) => (
               <details key={q} className="border-b border-line py-4">
                 <summary className="cursor-pointer text-lg font-semibold">{q}</summary>
-                <p className="pop mt-2 text-dim">{a}</p>
+                <p className="pop mt-2 pb-2 text-dim">{a}</p>
               </details>
             ))}
           </div>

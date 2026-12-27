@@ -27,7 +27,10 @@ export default function Freight() {
         </div>
         <svg key={i} viewBox="0 0 460 180" className="w-full" aria-hidden="true">
           <path d={m.path} fill="none" stroke="#515154" strokeWidth="3" strokeDasharray="6 8" />
-          <circle r="9" fill="#FF6B2C"><animateMotion dur="4s" repeatCount="indefinite" path={m.path} /></circle>
+          <g fill="#FF6B2C">
+            {m.name === "Air" ? <path d="M16 0 4 3 -4 15H-9L-5 3 -13 2 -17 7H-20L-18 0 -20 -7H-17L-13 -2 -5 -3 -9 -15H-4L4 -3Z" /> : <circle r="9" />}
+            <animateMotion dur="4s" repeatCount="indefinite" rotate="auto" path={m.path} />
+          </g>
         </svg>
       </div>
     </section>

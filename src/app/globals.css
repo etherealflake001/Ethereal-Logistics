@@ -10,7 +10,7 @@
   html { background: #FFF; color: #1D1D1F; color-scheme: light; scroll-behavior: smooth; scroll-padding-top: 80px; }
   body { font-family: var(--font-body); line-height: 1.6; -webkit-font-smoothing: antialiased; }
   h1, h2, h3 { letter-spacing: -0.035em; line-height: 1.08; text-wrap: balance; }
-  :focus-visible { outline: 3px solid #FF6B2C; outline-offset: 2px; }
+  :focus-visible { outline: 3px solid #1D1D1F; outline-offset: 2px; box-shadow: 0 0 0 5px #FFF; }
 }
 @layer components {
   .btn, .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 46px; padding: .7rem 1.4rem; border-radius: 999px; font-weight: 600; transition: background-color .2s, color .2s, transform .1s; }
@@ -40,3 +40,17 @@
 @keyframes spin { to { transform: rotate(360deg); } }
 .pop { animation: pop .5s cubic-bezier(.3,1.5,.5,1) both; }
 @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.95); } }
+h1 { line-height: 1.15 !important; }
+footer a, footer button, summary { min-height: 44px; display: flex; align-items: center; }
+footer a.btn { display: inline-flex; }
+.btn:hover, .btn-ghost:hover { transform: translateY(-2px); }
+.drawer { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; width: min(20rem, 85vw); background: #FFF; color: #1D1D1F; }
+.drawer::backdrop { background: rgb(0 0 0 / .4); }
+.drawer[open] { animation: slide .3s cubic-bezier(.2,.7,.2,1); }
+@keyframes slide { from { transform: translateX(100%); } }
+.veil { animation: veil .25s ease both; }
+@keyframes veil { from { opacity: 0; } }
+.takeoff { animation: takeoff .9s cubic-bezier(.5,0,.7,.4) both; }
+@keyframes takeoff { from { transform: translate(-60vw, 25vh) rotate(-20deg); } 55% { transform: translate(0, 0) rotate(-20deg); } to { transform: translate(60vw, -35vh) rotate(-20deg); } }
+.bounce-in { animation: bounce-in .7s cubic-bezier(.3,1.7,.5,1) both; }
+@keyframes bounce-in { from { transform: translateY(-40px) scale(.4); opacity: 0; } }
