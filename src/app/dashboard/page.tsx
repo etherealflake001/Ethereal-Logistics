@@ -7,7 +7,8 @@ import { naira } from "@/lib/pricing";
 export default async function Dashboard() {
   const user = await requireUser("CUSTOMER");
   const list = await db.shipment.findMany({ where: { userId: user.id }, orderBy: { createdAt: "desc" } });
-  const active = list.filter((s) => s.status !== "DELIVERED").length;
+  const awaitingPayment = list.filter((s) => s.status === "PENDING_PAYMENT").length;
+  const onTheWay = list.filter((s) => !["PENDING_PAYMENT", "DELIVERED"].includes(s.status)).length;
   const delivered = list.filter((s) => s.status === "DELIVERED").length;
 
   return (
@@ -23,10 +24,11 @@ export default async function Dashboard() {
         <div className="dashboard-welcome-mark" aria-hidden="true">E</div>
       </section>
 
-      <section className="mt-8 grid gap-4 sm:grid-cols-3">
-        <div className="dashboard-stat"><span className="dashboard-stat-icon">↗</span><p>All bookings</p><strong>{list.length}</strong><span className="text-xs text-dim">Since you joined</span></div>
-        <div className="dashboard-stat"><span className="dashboard-stat-icon">◌</span><p>In progress</p><strong>{active}</strong><span className="text-xs text-dim">Currently on the move</span></div>
-        <div className="dashboard-stat"><span className="dashboard-stat-icon">✓</span><p>Delivered</p><strong>{delivered}</strong><span className="text-xs text-dim">Safely completed</span></div>
+      <section className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="dashboard-stat"><span className="dashboard-stat-icon">↗</span><p>All bookings</p><strong>{list.length}</strong><span className="text-xs text-dim">Every shipment you've booked</span></div>
+        <div className="dashboard-stat dashboard-stat--pending"><span className="dashboard-stat-icon">◷</span><p>Awaiting payment</p><strong>{awaitingPayment}</strong><span className="text-xs text-dim">Complete payment to proceed</span></div>
+        <div className="dashboard-stat dashboard-stat--moving"><span className="dashboard-stat-icon">➜</span><p>On the way</p><strong>{onTheWay}</strong><span className="text-xs text-dim">Payment confirmed; processing or in transit</span></div>
+        <div className="dashboard-stat dashboard-stat--delivered"><span className="dashboard-stat-icon">✓</span><p>Delivered</p><strong>{delivered}</strong><span className="text-xs text-dim">Safely completed</span></div>
       </section>
 
       <section className="mt-12">

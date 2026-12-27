@@ -23,7 +23,7 @@ const faqs = [
 export default function Home() {
   return (
     <div className="-my-10">
-      <section className="rise py-5 md:py-8">
+      <section className="rise">
         <HeroVideo>
           <div className="max-w-3xl">
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-semibold uppercase tracking-[.19em] text-white/90 backdrop-blur-md">
@@ -41,10 +41,6 @@ export default function Home() {
               <Link href="/book" className="btn hero-cta">Get a price <span aria-hidden="true">↗</span></Link>
               <Link href="/track" className="btn-ghost hero-ghost">Track a parcel</Link>
             </div>
-          </div>
-          <div className="mt-16 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[.22em] text-white/65">
-            <span className="scroll-cue"><span /></span>
-            Scroll to explore
           </div>
         </HeroVideo>
       </section>

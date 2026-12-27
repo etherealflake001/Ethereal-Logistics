@@ -96,12 +96,12 @@ footer a.btn { display: inline-flex; }
 .menu-link { animation: menu-rise .45s both; }
 @keyframes menu-rise { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
 
-.hero-video { isolation: isolate; box-shadow: 0 28px 70px rgb(13 23 41 / .14); }
+.hero-video { isolation: isolate; width: 100%; min-height: clamp(610px, 76svh, 820px); box-shadow: none; border-radius: 0; }
 .hero-video__media { object-position: center 46%; }
 .hero-video__shade {
   background:
-    linear-gradient(90deg, rgb(7 16 33 / .91) 0%, rgb(7 16 33 / .78) 42%, rgb(7 16 33 / .34) 100%),
-    linear-gradient(0deg, rgb(7 16 33 / .48), transparent 42%);
+    linear-gradient(90deg, rgb(7 16 33 / .82) 0%, rgb(7 16 33 / .64) 43%, rgb(7 16 33 / .24) 100%),
+    linear-gradient(0deg, rgb(7 16 33 / .36), transparent 48%);
 }
 .hero-video__grain {
   opacity: .12;
@@ -132,9 +132,6 @@ footer a.btn { display: inline-flex; }
   transition: background .2s, transform .2s;
 }
 .hero-control:hover { background: rgb(255 255 255 / .2); transform: translateY(-2px); }
-.scroll-cue { display: inline-flex; width: 17px; height: 27px; justify-content: center; border: 1px solid rgb(255 255 255 / .55); border-radius: 99px; padding-top: 5px; }
-.scroll-cue span { width: 3px; height: 5px; border-radius: 9px; background: #FF9A6C; animation: scroll-dot 1.4s ease-in-out infinite; }
-@keyframes scroll-dot { 0%,100% { transform: translateY(0); opacity: .4; } 50% { transform: translateY(7px); opacity: 1; } }
 .service-tile { position: relative; overflow: hidden; }
 .service-tile::after { content: ""; position: absolute; width: 180px; height: 180px; right: -80px; top: -90px; border: 1px solid currentColor; border-radius: 50%; opacity: .1; transition: transform .5s, opacity .5s; }
 .service-tile:hover::after { transform: scale(1.55); opacity: .22; }
@@ -165,6 +162,9 @@ footer a.btn { display: inline-flex; }
 .dashboard-stat p { margin-top: 15px; color: #565C66; font-size: 13px; }
 .dashboard-stat strong { display: block; margin-top: 2px; font-size: 34px; letter-spacing: -.04em; }
 .dashboard-stat-icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: #FFF0E8; color: #E95D25; font-size: 19px; }
+.dashboard-stat--pending .dashboard-stat-icon { background: #FFF5DF; color: #A66B08; }
+.dashboard-stat--moving .dashboard-stat-icon { background: #EAF2FF; color: #2863B5; }
+.dashboard-stat--delivered .dashboard-stat-icon { background: #E9F7EF; color: #23834D; }
 .dashboard-empty { display: flex; min-height: 310px; flex-direction: column; align-items: center; justify-content: center; border: 1px dashed #D8DADF; border-radius: 24px; background: linear-gradient(145deg, #FAFAFB, #FFF); padding: 35px 20px; text-align: center; }
 .dashboard-empty-icon { display: grid; width: 76px; height: 76px; place-items: center; border-radius: 24px; background: #FFF0E8; color: #E95D25; transform: rotate(-5deg); transition: transform .35s; }
 .dashboard-empty:hover .dashboard-empty-icon { transform: rotate(5deg) translateY(-4px); }
@@ -173,13 +173,18 @@ footer a.btn { display: inline-flex; }
 .dashboard-booking:last-child { border-bottom: 0; }
 .dashboard-booking:hover { background: #FFFAF7; }
 @media (max-width: 640px) {
-  .hero-video { min-height: 590px; border-radius: 22px; }
+  .hero-video { min-height: 590px; border-radius: 0; }
   .hero-video__shade { background: linear-gradient(90deg, rgb(7 16 33 / .88), rgb(7 16 33 / .55)), linear-gradient(0deg, rgb(7 16 33 / .5), transparent 55%); }
-  .hero-control { min-height: 36px; padding-inline: 11px; }
-  .dashboard-orbit { right: -190px; opacity: .65; }
+    .dashboard-orbit { right: -190px; opacity: .65; }
   .dashboard-welcome-mark { right: -5%; font-size: 190px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-word { opacity: 1; animation: none; }
   .scroll-cue span { animation: none; }
+}
+
+/* Full-bleed cinematic hero: content sits directly over the moving footage. */
+.hero-video { min-height: clamp(610px, 76svh, 820px); }
+@media (max-width: 640px) {
+  .hero-video { min-height: 650px; }
 }
